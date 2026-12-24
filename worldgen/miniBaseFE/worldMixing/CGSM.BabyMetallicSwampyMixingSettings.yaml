@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.METALLICSWAMPYMINIBASE.NAME
+description: STRINGS.WORLDS.METALLICSWAMPYMINIBASE.DESCRIPTION
+forbiddenClusterTags: []
+icon: asteroid_mini_metallicswampy_kanim
+world: expansion1::worlds/BabyMetallicSwampy

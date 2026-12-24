@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.FLIPPEDMINIBASE.NAME
+description: STRINGS.WORLDS.FLIPPEDMINIBASE.DESCRIPTION
+forbiddenClusterTags: []
+icon: asteroid_mini_flipped_kanim
+world: expansion1::worlds/BabyFlipped

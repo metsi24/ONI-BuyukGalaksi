@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.CGSM.MINIBASEMARSHY_NAME
+description: STRINGS.WORLDS.CGSM.MINIBASEMARSHY_DESC
+forbiddenClusterTags: []
+icon: asteroid_marshy_moonlet_kanim
+world: expansion1::worlds/BabyMarshyMoonlet

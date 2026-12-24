@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.CGSM.MINIBASEBADLANDS_NAME
+description: STRINGS.WORLDS.MINIBADLANDS.DESCRIPTION
+forbiddenClusterTags: []
+icon: asteroid_mini_badlands_kanim
+world: expansion1::worlds/BabyBadlands

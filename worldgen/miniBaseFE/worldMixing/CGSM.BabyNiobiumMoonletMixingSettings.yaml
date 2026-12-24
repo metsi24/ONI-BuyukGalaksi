@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.CGSM.MINIBASENIOBIUM_NAME
+description: STRINGS.WORLDS.CGSM.MINIBASENIOBIUM_DESC
+forbiddenClusterTags: []
+icon: asteroid_niobium_planet_kanim
+world: expansion1::worlds/BabyNiobiumMoonlet
