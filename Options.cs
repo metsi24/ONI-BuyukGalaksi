@@ -12,10 +12,20 @@ namespace CGSM;
 [JsonObject(MemberSerialization.OptIn)]
 [ModInfo("https://github.com/metsi24/ONI-BuyukGalaksi")]
 public sealed class Options /* : IOptions */ {
+    public const int MinStarmapRadius = 14;
+    public const int MaxStarmapRadius = 30;
+    public const int MinOtherPlanetoids = 6;
+    public const int MaxOtherPlanetoids = 18;
+
     [Option("STRINGS.UI.FRONTEND.CGSM.STARMAP_OPT", "STRINGS.UI.FRONTEND.CGSM.STARMAP_OPT_DESC")]
-    [Limit(14, 20)]
+    [Limit(MinStarmapRadius, MaxStarmapRadius)]
     [JsonProperty]
     public int starmapRadius { get; set; }
+
+    [Option("STRINGS.UI.FRONTEND.CGSM.NUM_PLANETOIDS_OPT", "STRINGS.UI.FRONTEND.CGSM.NUM_PLANETOIDS_OPT_DESC")]
+    [Limit(MinOtherPlanetoids, MaxOtherPlanetoids)]
+    [JsonProperty]
+    public int numOtherPlanetoids { get; set; }
 
     [Option("STRINGS.UI.FRONTEND.CGSM.START_OPT", "STRINGS.UI.FRONTEND.CGSM.START_OPT")]
     [JsonProperty]
@@ -29,6 +39,10 @@ public sealed class Options /* : IOptions */ {
     [RequireMod(Planetoids.MiniBaseFEModId)]
     [JsonProperty]
     public bool useMiniBaseFEWorlds { get; set; }
+
+    [Option("STRINGS.UI.FRONTEND.CGSM.SCALE_POIS_OPT", "STRINGS.UI.FRONTEND.CGSM.SCALE_POIS_OPT_DESC", "STRINGS.UI.FRONTEND.CGSM.SPACE_POIS_CAT")]
+    [JsonProperty]
+    public bool scalePOIsWithRadius { get; set; }
 
     [Option("STRINGS.UI.FRONTEND.CGSM.NUM_ARTIFACT_OPT", "STRINGS.UI.FRONTEND.CGSM.NUM_ARTIFACT_OPT_DESC", "STRINGS.UI.FRONTEND.CGSM.SPACE_POIS_CAT")]
     [Limit(0, 9)]
@@ -144,7 +158,9 @@ public sealed class Options /* : IOptions */ {
 
     public Options() {
         // defaults
-        starmapRadius = 17;
+        starmapRadius = 22;
+        numOtherPlanetoids = 14;
+        scalePOIsWithRadius = true;
 
         startPlanetoid = StartPlanetoidType.Marshy;
         warpPlanetoid = WarpPlanetoidType.Desolands;
@@ -224,6 +240,10 @@ public sealed class Options /* : IOptions */ {
     // returned by POptions.ReadSettings() still contains references to the disabled mod's
     // planetoids. so, scrub them here if we detect this situation
     public void scrubUnloadedModOptions() {
+        // the config file can be edited by hand, so don't trust it to respect the UI limits
+        starmapRadius = Math.Min(Math.Max(starmapRadius, MinStarmapRadius), MaxStarmapRadius);
+        numOtherPlanetoids = Math.Min(Math.Max(numOtherPlanetoids, MinOtherPlanetoids), MaxOtherPlanetoids);
+
         if (!HasRequiredMods(startPlanetoid)) {
             Util.Log("Resetting unavailable start planetoid {0} to {1}", startPlanetoid, StartPlanetoidType.Marshy);
             startPlanetoid = StartPlanetoidType.Marshy;

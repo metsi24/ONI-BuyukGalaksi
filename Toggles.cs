@@ -33,7 +33,7 @@ public class Toggles {
             var isCGSMSetting = WorldMixing.isCGSMWorldMixingSetting(wm);
 
             string desired = WorldMixingSettingConfig.DisabledLevelId;
-            if (isCGSMSetting && haveWorldPath && presentWorlds.Contains(worldPath)) {
+            if ((isCGSMSetting || (haveWorldPath && Planetoids.IsDlcMixingWorld(worldPath))) && haveWorldPath && presentWorlds.Contains(worldPath)) {
                 desired = WorldMixingSettingConfig.TryMixingLevelId;
             }
 

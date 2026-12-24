@@ -7,7 +7,13 @@ public static class Strings {
         public static class FRONTEND {
             public static class CGSM {
                 public static LocString STARMAP_OPT = "Starmap radius";
-                public static LocString STARMAP_OPT_DESC = "Number of hexes from the center to an outermost hex on the starmap";
+                public static LocString STARMAP_OPT_DESC = "Number of hexes from the center to an outermost hex on the starmap. The game's own clusters use 12 to 14.\n\nThe outermost planetoids of a very large starmap need long range rockets or refueling stops.";
+
+                public static LocString NUM_PLANETOIDS_OPT = "Number of additional planetoids";
+                public static LocString NUM_PLANETOIDS_OPT_DESC = "Planetoids besides the start and warp ones. Fewer are added if your DLCs do not provide enough different kinds. Individual planetoids can be turned off in the Scramble DLCs menu.\n\nMore planetoids means slower world generation and higher memory use.";
+
+                public static LocString SCALE_POIS_OPT = "More space POIs on larger starmaps";
+                public static LocString SCALE_POIS_OPT_DESC = "Repeat the harvestable space POIs selected below so that a starmap with a radius above 17 is not emptier than a smaller one.";
 
                 public static LocString START_OPT = "Start Planetoid";
                 public static LocString START_OPT_DESC = "Select your starting planetoid";

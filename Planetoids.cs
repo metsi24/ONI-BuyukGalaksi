@@ -35,6 +35,12 @@ public static class Planetoids
     public static bool AreMixingEquivalent(PlanetoidType a, PlanetoidType b)
         => NormalizeForMixing(a) == NormalizeForMixing(b);
 
+    // Klei's own mixing asteroids. We place these directly, but their toggles in the Scramble DLCs
+    // menu belong to the game rather than to a CGSM.* mixing setting.
+    public static bool IsDlcMixingWorld(string worldPath)
+        => PlanetoidInfos.TryLookupTypeByWorldPath(worldPath, out var type)
+           && type is PlanetoidType.CeresMixing or PlanetoidType.PrehistoricMixing or PlanetoidType.AquaticMixing;
+
     public static bool IsStartWorld(ProcGen.WorldPlacement wp, string startWorldPath)
     {
         return (string.Equals(wp.world, startWorldPath, StringComparison.OrdinalIgnoreCase))
@@ -117,6 +123,10 @@ public enum PlanetoidType {
     // DLC5
     AquaticSpacedOut = 62,
     AquaticClassic = 63,
+    // the small DLC asteroids the game itself offers for mixing into other clusters
+    CeresMixing = 69,
+    PrehistoricMixing = 70,
+    AquaticMixing = 71,
     // MiniBase Forever Edition
     MiniBase = 47,
     MiniBaseOily = 48,
@@ -628,6 +638,20 @@ public static class PlanetoidInfos {
             {PlanetoidType.AquaticClassic, new PlanetoidInfo(PlanetoidType.AquaticClassic,
                 new Dictionary<PlanetoidCategory, string>{
                     {PlanetoidCategory.Start, "dlc5::worlds/AquaticClassicAsteroid"},
+                }, "DLC5_ID")},
+
+            // DLC asteroids made for mixing
+            {PlanetoidType.CeresMixing, new PlanetoidInfo(PlanetoidType.CeresMixing,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "dlc2::worlds/MixingCeresAsteroid"},
+                }, "DLC2_ID")},
+            {PlanetoidType.PrehistoricMixing, new PlanetoidInfo(PlanetoidType.PrehistoricMixing,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "dlc4::worlds/MixingPrehistoricAsteroid"},
+                }, "DLC4_ID")},
+            {PlanetoidType.AquaticMixing, new PlanetoidInfo(PlanetoidType.AquaticMixing,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "dlc5::worlds/MixingAquaticAsteroid"},
                 }, "DLC5_ID")},
         };
 

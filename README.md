@@ -2,7 +2,7 @@
 
 Oxygen Not Included: **Spaced Out!** için galaksiyi (altıgen yıldız haritasını) büyütmeyi ve daha çok gezegen eklemeyi amaçlayan bir mod.
 
-> **Durum:** Geliştirme aşamasında, henüz yayınlanmış bir sürümü yok.
+> **Durum:** Geliştirme aşamasında, henüz yayınlanmış bir sürümü yok. Büyütülen sınırlar yerleşim benzetimiyle denendi, oyun içinde henüz denenmedi.
 
 ## Neyi temel alıyor
 
@@ -12,6 +12,17 @@ Bu mod, **Mike Brown**'ın [**Cluster Generation Settings Manager (CGSM)**](http
 - Bu proje asıl modun yazarıyla bağlantılı değildir. Buradaki hataları lütfen ona değil, bu depoya bildirin.
 
 *English: this mod is a fork of Mike Brown's Cluster Generation Settings Manager (CGSM), used under the MIT license.*
+
+## CGSM'ye göre farklar
+
+| | CGSM | Büyük Galaksi |
+|---|---|---|
+| Harita yarıçapı | 14–20 (varsayılan 17) | 14–30 (varsayılan 22) |
+| Ek gezegen sayısı | en çok 9, sabit | 6–18, ayarlanabilir (varsayılan 14) |
+| Uzay kaynakları | her türden bir tane | harita büyüdükçe çoğalır (kapatılabilir) |
+| Yıldız haritasında uzaklaşma | oyunun sınırı | harita boyutuna göre artar |
+
+Ek gezegenlere, DLC'leri açıksa oyunun küçük Ceres, Prehistorik ve Su asteroitleri de girer. Ayarlar yalnızca yeni kolonilerde etkilidir. Daha çok gezegen, daha yavaş dünya üretimi ve daha çok bellek demektir.
 
 ## Gereksinimler
 

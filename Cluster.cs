@@ -1,5 +1,6 @@
 // Copyright © 2023,2026 Mike Brown; see LICENSE at the root of this package
 
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -90,70 +91,101 @@ public class Cluster {
         this.placePriority = PlacePriority.Start;
     }
 
-    // other planets are now effectively "mix-in placeholders", so just pick some reasonable
-    // defaults here.
-    private void addOtherPlanets(Options opts) {
-        // add 9 total so we have the mix-in slots available; should be 1 inner and the
-	// rest outters
-        int addedCount = 0;
-	bool addInner = false;
+    // Other planets are effectively "mix-in placeholders": each one can be turned off or replaced
+    // in the Scramble DLCs menu. Listed in the order they are added until numOtherPlanetoids is
+    // reached.
+    private static readonly PlanetoidType[] OtherPlanetoidOrder = {
+        PlanetoidType.Tundra, // holds the temporal tear opener
+        PlanetoidType.Marshy,
+        PlanetoidType.Moo,
+        PlanetoidType.Water,
+        PlanetoidType.Superconductive,
+        PlanetoidType.MiniRegolith,
+        PlanetoidType.Desolands,
+        PlanetoidType.Flipped,
+        PlanetoidType.MetallicSwampy,
+        PlanetoidType.CeresMixing,
+        PlanetoidType.PrehistoricMixing,
+        PlanetoidType.AquaticMixing,
+        PlanetoidType.FrozenForest,
+        PlanetoidType.RadioactiveOcean,
+        PlanetoidType.IrradiatedForest,
+        PlanetoidType.IrradiatedSwamp,
+        PlanetoidType.IrradiatedMarsh,
+        PlanetoidType.MiniShatteredGeo,
+    };
 
-        addedCount += addOtherPlanet(PlanetoidType.Tundra, false);
-        addedCount += addOtherPlanet(PlanetoidType.Marshy, false);
-        addedCount += addOtherPlanet(PlanetoidType.Moo, false);
-        addedCount += addOtherPlanet(PlanetoidType.Water, false);
-        addedCount += addOtherPlanet(PlanetoidType.Superconductive, false);
-        addedCount += addOtherPlanet(PlanetoidType.MiniRegolith, false);
-	addInner = true;
-        if (addOtherPlanet(PlanetoidType.Desolands, addInner) > 0) {
-	    addInner = false;
-	    addedCount++;
-	}
-        if (addOtherPlanet(PlanetoidType.Flipped, addInner) > 0) {
-	    addInner = false;
-	    addedCount++;
-	}
-        if (addOtherPlanet(PlanetoidType.MetallicSwampy, addInner) > 0) {
-	    addInner = false;
-	    addedCount++;
-	}
-        if (addedCount < 9 && addOtherPlanet(PlanetoidType.FrozenForest, addInner) > 0) {
-	    addInner = false;
-	    addedCount++;
-	}
-        if (addedCount < 9 && addOtherPlanet(PlanetoidType.RadioactiveOcean, addInner) > 0) {
-	    addInner = false;
-	    addedCount++;
-	}
+    // The first of these that gets added is placed close to the start.
+    private static readonly HashSet<PlanetoidType> InnerCandidates = new() {
+        PlanetoidType.Desolands, PlanetoidType.Flipped, PlanetoidType.MetallicSwampy,
+        PlanetoidType.FrozenForest, PlanetoidType.RadioactiveOcean,
+    };
+
+    // Rings used by the original 17 radius default. Anything that should stay reachable in the
+    // early game keeps to these no matter how large the starmap is.
+    private const int ReferenceRadius = 17;
+
+    private void addOtherPlanets(Options opts) {
+        int outerCount = 0;
+        bool innerAdded = false;
+
+        foreach (var planetoidType in OtherPlanetoidOrder) {
+            if (this.others.Count >= opts.numOtherPlanetoids) {
+                break;
+            }
+            if (!canAddOtherPlanet(planetoidType)) {
+                continue;
+            }
+
+            if (!innerAdded && InnerCandidates.Contains(planetoidType)) {
+                innerAdded = true;
+                this.others.Add(new PlanetoidPlacement(planetoidType, PlanetoidCategory.Other, 2, 2,
+                                                       Math.Min(this.radius, ReferenceRadius) - 5, true));
+                continue;
+            }
+
+            // Every other outer planetoid may use the whole starmap, the rest stay nearer.
+            int maxRing = this.radius - 2;
+            if (outerCount % 2 == 0) {
+                maxRing = Math.Min(maxRing, ReferenceRadius - 2);
+            }
+            outerCount++;
+            this.others.Add(new PlanetoidPlacement(planetoidType, PlanetoidCategory.Other,
+                                                   outerPlanetBuffer(opts), 5, maxRing, false));
+        }
     }
 
-    private int addOtherPlanet(PlanetoidType planetoidType, bool isInner) {
-        // @todo add conflict checking
-        if (Planetoids.AreMixingEquivalent(planetoidType, this.start.planetoid.Type())) {
-            Util.LogDbg("Skipping other planetoid {0} since it is already the starting one",
-                     planetoidType);
-            return 0;
+    // Empty hexes to keep around outer planetoids. Small starmaps with many planetoids would run
+    // out of room with the usual 4.
+    private int outerPlanetBuffer(Options opts) {
+        if (this.radius >= 20 || opts.numOtherPlanetoids <= 9) {
+            return 4;
         }
-        if (Planetoids.AreMixingEquivalent(planetoidType, this.warp.planetoid.Type())) {
-            Util.LogDbg("Skipping other planetoid {0} since it is already the warp one",
+        return this.radius >= 17 ? 3 : 2;
+    }
+
+    private bool canAddOtherPlanet(PlanetoidType planetoidType) {
+        if (Planetoids.AreMixingEquivalent(planetoidType, this.start.planetoid.Type()) ||
+            Planetoids.AreMixingEquivalent(planetoidType, this.warp.planetoid.Type())) {
+            Util.LogDbg("Skipping other planetoid {0} since it is already the start or warp one",
                      planetoidType);
-            return 0;
+            return false;
         }
 
-        if (isInner) {
-            this.others.Add(new PlanetoidPlacement(planetoidType, PlanetoidCategory.Other, 2, 2,
-                                                   this.radius - 5, true));
-	} else {
-            this.others.Add(new PlanetoidPlacement(planetoidType, PlanetoidCategory.Other, 4, 5,
-                                                   this.radius - 2, isInner));
+        var dlc = PlanetoidInfos.lookup(planetoidType).requiredDlcIdToken;
+        if (dlc != null && !DlcManager.IsContentSubscribed(dlc)) {
+            return false;
         }
-        return 1;
+        // Klei forbids its mixing asteroids in clusters that start on the same DLC's asteroid.
+        return dlc == null || dlc != this.start.planetoid.RequiredDlcIdToken()
+            || planetoidType == PlanetoidType.MiniShatteredGeo;
     }
 
     private void addPOIGroups(Options optsIn) {
         addTearPOIGroup(11, this.radius - 1);
-        addHarvestPOIGroup(optsIn);
+        // artifacts go first so that the many harvestables of a large starmap can't crowd them out
         addArtifactPOIGroup(optsIn);
+        addHarvestPOIGroup(optsIn);
     }
 
     private void addHarvestPOIGroup(Options optsIn) {
@@ -201,6 +233,32 @@ public class Cluster {
         }
 
         this.poiGroups.Add(harvestPoiGroup);
+        if (optsIn.scalePOIsWithRadius) {
+            addExtraHarvestPOIGroups(harvestPoiGroup);
+        }
+    }
+
+    // One of each harvestable POI is right for the reference radius. Repeat them on larger
+    // starmaps so the number per hex stays the same.
+    private void addExtraHarvestPOIGroups(POIGroup original) {
+        int extra = (int) Math.Round(original.poiList.Count *
+                                     ((double) hexCount(this.radius) / hexCount(ReferenceRadius) - 1));
+        while (extra > 0) {
+            var group = new POIGroup();
+            group.minRadius = original.minRadius;
+            group.maxRadius = original.maxRadius;
+            foreach (var poi in original.poiList) {
+                group.Add(poi);
+            }
+            // without duplicates a group can't spawn more than it lists
+            group.numToSpawn = Math.Min(extra, original.poiList.Count);
+            extra -= group.numToSpawn;
+            this.poiGroups.Add(group);
+        }
+    }
+
+    private static int hexCount(int numRings) {
+        return 1 + 3 * numRings * (numRings - 1);
     }
 
     private void addArtifactPOIGroup(Options optsIn) {

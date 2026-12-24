@@ -58,7 +58,11 @@ public class WorldMixing
                 continue;
             }
 
-            if (!isCGSMWorldMixingSetting(wm)) {
+            if (!tryGetWorldPath(wm, out var worldPath)) {
+                continue;
+            }
+
+            if (!isCGSMWorldMixingSetting(wm) && !Planetoids.IsDlcMixingWorld(worldPath)) {
                 continue;
             }
 
@@ -68,10 +72,6 @@ public class WorldMixing
             }
 
             if (!string.Equals(level.id, WorldMixingSettingConfig.DisabledLevelId, StringComparison.OrdinalIgnoreCase)) {
-                continue;
-            }
-
-            if (!tryGetWorldPath(wm, out var worldPath)) {
                 continue;
             }
 
