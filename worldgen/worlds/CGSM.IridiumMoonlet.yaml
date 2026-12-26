@@ -1,0 +1,92 @@
+# Molten like the Superconductive Asteroid, but iridium stays solid in magma: spires stand in the lava.
+name: STRINGS.WORLDS.CGSM.IRIDIUMMOONLET_NAME
+description: STRINGS.WORLDS.CGSM.IRIDIUMMOONLET_DESC
+nameTables: [ MAGMA ]
+asteroidIcon: asteroid_niobium_planet_kanim
+disableWorldTraits: true
+
+worldTraitScale: 0.08
+worldsize:
+  X: 80
+  Y: 112
+layoutMethod: PowerTree
+
+defaultsOverrides:
+  data:
+    DrawWorldBorderForce: false
+    DrawWorldBorder: true
+    WorldBorderThickness: 2
+    WorldBorderRange: 1
+    OverworldDensityMin: 15
+    OverworldDensityMax: 15
+    OverworldAvoidRadius: 5
+    OverworldSampleBehaviour: PoissonDisk
+    POIPadding: 0
+  startingWorldElements: []
+
+fixedTraits:
+  - sunlightVeryVeryHigh
+  - cosmicRadiationHigh
+
+subworldFiles:
+  - name: subworlds/space/Space
+  - name: expansion1::subworlds/space/SpaceWithNoBorder
+  - name: subworlds/iridium/CGSM.SpireSea
+  - name: subworlds/iridium/CGSM.Patch
+    minCount: 3
+    maxCount: 4
+  - name: expansion1::subworlds/magma/BottomSmall
+
+unknownCellsAllowedSubworlds:
+  - tagcommand: Default
+    command: Replace
+    subworldNames:
+      - subworlds/iridium/CGSM.SpireSea
+  - tagcommand: AtTag
+    tag: AtSurface
+    command: Replace
+    subworldNames:
+      - subworlds/space/Space
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 1
+    maxDistance: 1
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/space/SpaceWithNoBorder
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 3
+    maxDistance: 4
+    command: Replace
+    subworldNames:
+      - subworlds/iridium/CGSM.Patch
+      - subworlds/iridium/CGSM.SpireSea
+  - tagcommand: DistanceFromTag
+    tag: AtDepths
+    minDistance: 0
+    maxDistance: 0
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/magma/BottomSmall
+
+worldTemplateRules:
+  - names: [ geysers/CGSM_molten_iridium ]
+    listRule: GuaranteeAll
+    priority: 98
+    allowedCellsFilter:
+      - command: Replace
+        subworldNames: [ subworlds/iridium/CGSM.Patch ]
+  - names:
+      - expansion1::bases/magmaBase
+    listRule: GuaranteeAll
+    priority: 200
+    allowExtremeTemperatureOverlap: true
+    useRelaxedFiltering: true
+    overrideOffset: { X: 0, Y: -8 }
+    allowedCellsFilter:
+      - command: Replace
+        tagcommand: DistanceFromTag
+        tag: AtSurface
+        minDistance: 1
+        maxDistance: 1

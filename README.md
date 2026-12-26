@@ -18,10 +18,10 @@ Bu mod, **Mike Brown**'ın [**Cluster Generation Settings Manager (CGSM)**](http
 | | CGSM | Büyük Galaksi |
 |---|---|---|
 | Harita yarıçapı | 14–20 (varsayılan 17) | 14–30 (varsayılan 22) |
-| Ek gezegen sayısı | en çok 9, sabit | 6–22, ayarlanabilir (varsayılan 18) |
+| Ek gezegen sayısı | en çok 9, sabit | 6–23, ayarlanabilir (varsayılan 19) |
 | Uzay kaynakları | her türden bir tane | harita büyüdükçe çoğalır (kapatılabilir) |
 | Yıldız haritasında uzaklaşma | oyunun sınırı | harita boyutuna göre artar |
-| Yeni gezegenler | yok | Eski Yurt ve çevresinde dönen iki uydusu, Elmas Boğaz |
+| Yeni gezegenler | yok | Eski Yurt ve çevresinde dönen iki uydusu, Elmas Boğaz, İridyum Gezegeni |
 
 Ek gezegenlere, DLC'leri açıksa oyunun küçük Ceres, Prehistorik ve Su asteroitleri de girer. Ayarlar yalnızca yeni kolonilerde etkilidir. Daha çok gezegen, daha yavaş dünya üretimi ve daha çok bellek demektir.
 
@@ -43,6 +43,10 @@ Haritanın dış halkalarında, hidrojen roketi olanlar için. Krater gölünün
 Tesis bozuktur ama tamir edilebilir: 13 kırık yapı, 32 kopuk kablo, boru ve ray parçası, eksik merdivenler ve kurumuş bir petrol kilidi vardır. Çelik, süper soğutucu ve zenginleştirilmiş uranyum getirin. Reaktör sağlamdır, depoda deneme için 60 kg yakıt durur. Yakıt rampadan rayla iner, elmas rampaya rayla çıkar.
 
 Tesisin kurulu hâli yalnızca hesapla denetlendi, oyun içinde henüz çalıştırılmadı.
+
+## İridyum Gezegeni
+
+Haritanın dış halkalarında, lavla kaplı küçük bir gezegen. İridyum magmanın sıcaklığında erimediği için lavdan sütun hâlinde çıkar. Abisalit kabuklu adaların içinde iridyum yatakları ve seyrek ama büyük püsküren bir iridyum volkanı bulunur. İridyumu yalnızca en iyi kazı becerileri olan kopyalar kazabilir. Oyun içinde henüz denenmedi.
 
 ## Gereksinimler
 

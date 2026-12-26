@@ -1,0 +1,15 @@
+biomeNoise: expansion1::noise/Metallic
+temperatureRange: ExtremelyHot
+minChildCount: 6
+density:
+  min: 12
+  max: 20
+avoidRadius: 20
+sampleBehaviour: PoissonDisk
+biomes:
+  - name: biomes2/CGSMIridium/Patch
+    weight: 1
+features: []
+tags:
+  - IgnoreCaveOverride
+zoneType: OilField

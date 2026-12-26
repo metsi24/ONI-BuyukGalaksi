@@ -1,0 +1,26 @@
+tags:
+  - AllowExceedNodeBorders
+  - PreventAmbientMobsInFeature
+shape: TallThin
+borders:
+  - 1
+blobSize:
+  min: 8
+  max: 13
+ElementChoiceGroups:
+  RoomCenterElements:
+    selectionMethod: WeightedResample
+    choices:
+      - element: Iridium
+        weight: 6
+        overrides:
+          massOverride: 40
+      - element: Obsidian
+        weight: 1
+  RoomBorderChoices0:
+    selectionMethod: WeightedResample
+    choices:
+      - element: Obsidian
+        weight: 3
+      - element: MaficRock
+        weight: 1

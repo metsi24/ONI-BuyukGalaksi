@@ -1,0 +1,17 @@
+biomeNoise: noise/Generic
+temperatureRange: ExtremelyHot
+minChildCount: 6
+density:
+  min: 12
+  max: 20
+avoidRadius: 20
+sampleBehaviour: PoissonDisk
+biomes:
+  - name: biomes/Magma/MagmaBed
+    weight: 1
+features:
+  - type: features/iridium/CGSM.Spire
+tags:
+  - IgnoreCaveOverride
+  - NoGlobalFeatureSpawning
+zoneType: MagmaCore

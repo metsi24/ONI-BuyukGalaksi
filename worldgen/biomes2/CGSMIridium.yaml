@@ -1,0 +1,16 @@
+TerrainBiomeLookupTable:
+  remove: []
+  add:
+    Patch:
+    - content: MaficRock
+      bandSize: 0.12
+    - content: Obsidian
+      bandSize: 0.18
+    - content: Iridium
+      bandSize: 0.52
+      overrides:
+        massOverride: 40
+    - content: Obsidian
+      bandSize: 0.14
+    - content: MaficRock
+      bandSize: 0.18

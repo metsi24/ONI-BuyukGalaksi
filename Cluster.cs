@@ -139,6 +139,10 @@ public class Cluster {
         this.others.Add(new PlanetoidPlacement(PlanetoidType.DiamondStrait, PlanetoidCategory.Other,
                                                outerPlanetBuffer(opts), this.radius - 6,
                                                this.radius - 2, false));
+        // As remote as the diamond factory: iridium takes a crew with the best digging skills.
+        this.others.Add(new PlanetoidPlacement(PlanetoidType.IridiumMoonlet, PlanetoidCategory.Other,
+                                               outerPlanetBuffer(opts), this.radius - 6,
+                                               this.radius - 2, false));
         int numWithoutMoons = opts.numOtherPlanetoids - MoonSystem.MoonWorldPaths.Length;
 
         foreach (var planetoidType in OtherPlanetoidOrder) {

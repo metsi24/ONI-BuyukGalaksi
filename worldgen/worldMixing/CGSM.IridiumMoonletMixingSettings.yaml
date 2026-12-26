@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.CGSM.IRIDIUMMOONLET_NAME
+description: STRINGS.WORLDS.CGSM.IRIDIUMMOONLET_DESC
+forbiddenClusterTags: []
+icon: asteroid_niobium_planet_kanim
+world: worlds/CGSM.IridiumMoonlet

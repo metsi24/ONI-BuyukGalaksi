@@ -47,6 +47,10 @@ public static class Strings {
                     public static LocString NAME = "Carbon Volcano";
                     public static LocString DESC = "A large volcano that periodically erupts with Liquid Carbon.";
                 }
+                public static class MOLTEN_IRIDIUM {
+                    public static LocString NAME = "Iridium Volcano";
+                    public static LocString DESC = "A large volcano that rarely erupts, with a lot of Molten Iridium.";
+                }
             }
         }
     }
@@ -70,6 +74,9 @@ public static class Strings {
 
             public static LocString DIAMONDSTRAIT_NAME = "Elmas Boğaz";
             public static LocString DIAMONDSTRAIT_DESC = "A distant planetoid with a carbon volcano deep below a crater lake.\n\n<smallcaps>Gravitas pressed the volcano's carbon into diamonds here, with radbolts from a nuclear reactor. The carbon was free, the uranium came by rocket. When the rockets stopped, the reactor went cold and the crew left, all but one. The factory is broken, but not beyond repair. Bring Steel, Super Coolant and Enriched Uranium.</smallcaps>";
+
+            public static LocString IRIDIUMMOONLET_NAME = "Iridium Asteroid";
+            public static LocString IRIDIUMMOONLET_DESC = "A small, distant planetoid covered by a sea of magma.\n\n<smallcaps>Iridium withstands the heat of magma, so spires of it rise out of the lava. More lies in the shielded islands below, next to a volcano that erupts with Molten Iridium. Only Duplicants with the best digging skills can mine it.</smallcaps>";
 
             public static LocString BAATOR_OILYSWAMPY_NAME = "Baator Oily Swampy Asteroid";
             public static LocString BAATOR_OILYSWAMPY_DESC = "The Oily Swampy Asteroid from the Baator mod";
