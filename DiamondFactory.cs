@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace CGSM;
 
-// Elmas Boğaz: a volcano that erupts with molten carbon, and what the abandoned diamond factory
+// Adamas: a volcano that erupts with molten carbon, and what the abandoned diamond factory
 // on top of it needs that building templates can't express.
 internal static class DiamondFactory {
     internal const string WorldPath = "worlds/CGSM.DiamondStrait";

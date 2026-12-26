@@ -3,7 +3,7 @@
 name: STRINGS.WORLDS.CGSM.OLDHOME_NAME
 description: STRINGS.WORLDS.CGSM.OLDHOME_DESC
 nameTables: [ FOREST ]
-asteroidIcon: asteroid_forest_rocket_kanim
+asteroidIcon: cgsm_asteroid_old_home_kanim
 disableWorldTraits: true
 
 worldTraitScale: 0.20

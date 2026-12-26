@@ -1,7 +1,7 @@
 name: STRINGS.WORLDS.CGSM.LIMEMOON_NAME
 description: STRINGS.WORLDS.CGSM.LIMEMOON_DESC
 nameTables: [ REGOLITH ]
-asteroidIcon: asteroid_regolith_moonlet_kanim
+asteroidIcon: cgsm_asteroid_lime_moon_kanim
 disableWorldTraits: true
 
 worldTraitScale: 0.06
@@ -69,7 +69,7 @@ worldTemplateRules:
     useRelaxedFiltering: true
     allowExtremeTemperatureOverlap: true
     overridePlacement: { X: 32, Y: 34 } # the center of the rock
-  # The dig crew's room, with a recharge for the Neural Vacillators on Eski Yurt
+  # The dig crew's room, with a recharge for the Neural Vacillators on Veterra
   - names:
       - poi/moons/CGSM_outpost_lime
     listRule: GuaranteeOne

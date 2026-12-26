@@ -63,22 +63,22 @@ public static class Strings {
             public static LocString TUNDRAMOONLET_NAME = "Tundra Asteroid(cgsm)";
             public static LocString TUNDRAMOONLET_DESC = "A small frozen planetoid with sub-zero temperatures.\n\n<smallcaps>Duplicants that travel to Tundra Asteroids will need to wear protective gear due to its harsh environment.</smallcaps>. (customized by CGSM)";
 
-            public static LocString OLDHOME_NAME = "Eski Yurt";
-            public static LocString OLDHOME_DESC = "A mild, forested planetoid with two moons.\n\n<smallcaps>Someone ran experiments here. A silo with a working rocket platform leads down to an abandoned habitat, with everything a small crew needs once its broken wires are repaired. The test subjects are still asleep below it. The moons Tozak and Buzul circle Eski Yurt on opposite sides, moving on by one hex every 10 cycles and taking 180 cycles for a full turn. Rockets that land on a moon or wait in its orbit travel along with it.</smallcaps>";
+            public static LocString OLDHOME_NAME = "Veterra";
+            public static LocString OLDHOME_DESC = "A mild, forested planetoid with two moons.\n\n<smallcaps>Someone ran experiments here. A silo with a working rocket platform leads down to an abandoned habitat, with everything a small crew needs once its broken wires are repaired. The test subjects are still asleep below it. The moons Calis and Gelis circle Veterra on opposite sides, moving on by one hex every 10 cycles and taking 180 cycles for a full turn. Rockets that land on a moon or wait in its orbit travel along with it.</smallcaps>";
 
-            public static LocString LIMEMOON_NAME = "Tozak";
-            public static LocString LIMEMOON_DESC = "A small, dusty moon of Eski Yurt that moves on by one hex every 10 cycles.\n\n<smallcaps>Regolith and sand all the way down to an old sea bed, which holds a limited deposit of Lime.</smallcaps>";
+            public static LocString LIMEMOON_NAME = "Calis";
+            public static LocString LIMEMOON_DESC = "A small, dusty moon of Veterra that moves on by one hex every 10 cycles.\n\n<smallcaps>Regolith and sand all the way down to an old sea bed, which holds a limited deposit of Lime.</smallcaps>";
 
-            public static LocString RIMEMOON_NAME = "Buzul";
-            public static LocString RIMEMOON_DESC = "A small, frozen moon of Eski Yurt that moves on by one hex every 10 cycles.\n\n<smallcaps>Oxylite froze into the center of this moon a long time ago. There is only so much of it.</smallcaps>";
+            public static LocString RIMEMOON_NAME = "Gelis";
+            public static LocString RIMEMOON_DESC = "A small, frozen moon of Veterra that moves on by one hex every 10 cycles.\n\n<smallcaps>Oxylite froze into the center of this moon a long time ago. There is only so much of it.</smallcaps>";
 
-            public static LocString DIAMONDSTRAIT_NAME = "Elmas Boğaz";
+            public static LocString DIAMONDSTRAIT_NAME = "Adamas";
             public static LocString DIAMONDSTRAIT_DESC = "A distant planetoid with a carbon volcano deep below a crater lake.\n\n<smallcaps>Gravitas pressed the volcano's carbon into diamonds here, with radbolts from a nuclear reactor. The carbon was free, the uranium came by rocket. When the rockets stopped, the reactor went cold and the crew left, all but one. The factory is broken, but not beyond repair. Bring Steel, Super Coolant and Enriched Uranium.</smallcaps>";
 
-            public static LocString IRIDIUMMOONLET_NAME = "Iridium Asteroid";
+            public static LocString IRIDIUMMOONLET_NAME = "Iridia";
             public static LocString IRIDIUMMOONLET_DESC = "A small, distant planetoid covered by a sea of magma.\n\n<smallcaps>Iridium withstands the heat of magma, so spires of it rise out of the lava. More lies in the shielded islands below, next to a volcano that erupts with Molten Iridium. Only Duplicants with the best digging skills can mine it.</smallcaps>";
 
-            public static LocString GRAVITASHOME_NAME = "Gravitas Homeworld";
+            public static LocString GRAVITASHOME_NAME = "Gravis";
             public static LocString GRAVITASHOME_DESC = "The planetoid Gravitas called home, built over from rim to rim.\n\n<smallcaps>A meteor hit the city and nobody got out. It is still stuck in the main street, below a field of shattered Solar Panels. The only way in is a small airlock at the edge. At the very bottom, behind two doors that lock from offices far above, Gravitas kept mutant seeds of its most important plants.</smallcaps>";
 
             public static LocString BAATOR_OILYSWAMPY_NAME = "Baator Oily Swampy Asteroid";

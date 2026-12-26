@@ -3,7 +3,7 @@
 name: STRINGS.WORLDS.CGSM.DIAMONDSTRAIT_NAME
 description: STRINGS.WORLDS.CGSM.DIAMONDSTRAIT_DESC
 nameTables: [ FOREST ]
-asteroidIcon: asteroid_mini_badlands_kanim
+asteroidIcon: cgsm_asteroid_diamond_strait_kanim
 disableWorldTraits: true
 
 worldTraitScale: 0.20

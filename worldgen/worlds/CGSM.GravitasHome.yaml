@@ -3,7 +3,7 @@
 name: STRINGS.WORLDS.CGSM.GRAVITASHOME_NAME
 description: STRINGS.WORLDS.CGSM.GRAVITASHOME_DESC
 nameTables: [ FOREST ]
-asteroidIcon: asteroid_lab_kanim
+asteroidIcon: cgsm_asteroid_gravitas_home_kanim
 disableWorldTraits: true
 
 worldTraitScale: 0.20

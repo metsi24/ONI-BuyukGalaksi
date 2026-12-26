@@ -12,7 +12,7 @@ using UnityEngine;
 
 namespace CGSM;
 
-// Gravitas Homeworld: what the planetoid and its seed vault need that building templates can't express.
+// Gravis, the home of Gravitas: what the planetoid and its seed vault need that building templates can't express.
 internal static class SeedVault {
     internal const string WorldPath = "worlds/CGSM.GravitasHome";
 

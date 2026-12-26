@@ -6,7 +6,7 @@
     <AssemblyName>BuyukGalaksi</AssemblyName>
     <!-- Kod CGSM'den geldiği için ad alanı aynı bırakıldı; asıl depodaki yenilikleri almak kolay olur -->
     <RootNamespace>CGSM</RootNamespace>
-    <Version>0.5.0</Version>
+    <Version>0.6.0</Version>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 
@@ -34,7 +34,7 @@
 
   <Target Name="DeployMod" AfterTargets="ILRepacker">
     <ItemGroup>
-      <ModContent Include="worldgen\**\*.yaml;templates\**\*.yaml" />
+      <ModContent Include="worldgen\**\*.yaml;templates\**\*.yaml;anim\**\*.*" />
     </ItemGroup>
     <Error Condition="!Exists('$(ModsDir)')" Text="Mod klasörü bulunamadı: $(ModsDir)" />
     <Copy SourceFiles="$(TargetPath);mod.yaml;mod_info.yaml;LICENSE" DestinationFolder="$(DeployDir)" />

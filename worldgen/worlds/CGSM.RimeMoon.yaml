@@ -1,7 +1,7 @@
 name: STRINGS.WORLDS.CGSM.RIMEMOON_NAME
 description: STRINGS.WORLDS.CGSM.RIMEMOON_DESC
 nameTables: [ TUNDRA ]
-asteroidIcon: asteroid_ice_planet_kanim
+asteroidIcon: cgsm_asteroid_rime_moon_kanim
 disableWorldTraits: true
 
 worldTraitScale: 0.06
@@ -65,7 +65,7 @@ worldTemplateRules:
     useRelaxedFiltering: true
     allowExtremeTemperatureOverlap: true
     overridePlacement: { X: 32, Y: 34 } # the center of the rock
-  # The dig crew's room, with a recharge for the Neural Vacillators on Eski Yurt
+  # The dig crew's room, with a recharge for the Neural Vacillators on Veterra
   - names:
       - poi/moons/CGSM_outpost_rime
     listRule: GuaranteeOne

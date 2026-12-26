@@ -2,7 +2,7 @@
 name: STRINGS.WORLDS.CGSM.IRIDIUMMOONLET_NAME
 description: STRINGS.WORLDS.CGSM.IRIDIUMMOONLET_DESC
 nameTables: [ MAGMA ]
-asteroidIcon: asteroid_niobium_planet_kanim
+asteroidIcon: cgsm_asteroid_iridium_kanim
 disableWorldTraits: true
 
 worldTraitScale: 0.08

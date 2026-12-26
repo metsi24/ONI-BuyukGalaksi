@@ -1,5 +1,5 @@
 name: STRINGS.WORLDS.CGSM.DIAMONDSTRAIT_NAME
 description: STRINGS.WORLDS.CGSM.DIAMONDSTRAIT_DESC
 forbiddenClusterTags: []
-icon: asteroid_mini_badlands_kanim
+icon: cgsm_asteroid_diamond_strait_kanim
 world: worlds/CGSM.DiamondStrait

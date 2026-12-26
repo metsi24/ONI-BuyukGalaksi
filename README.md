@@ -21,22 +21,22 @@ Bu mod, **Mike Brown**'ın [**Cluster Generation Settings Manager (CGSM)**](http
 | Ek gezegen sayısı | en çok 9, sabit | 6–24, ayarlanabilir (varsayılan 20) |
 | Uzay kaynakları | her türden bir tane | harita büyüdükçe çoğalır (kapatılabilir) |
 | Yıldız haritasında uzaklaşma | oyunun sınırı | harita boyutuna göre artar |
-| Yeni gezegenler | yok | Eski Yurt ve çevresinde dönen iki uydusu, Elmas Boğaz, İridyum Gezegeni, Gravitas'ın Ana Gezegeni |
+| Yeni gezegenler | yok | Veterra ve çevresinde dönen iki uydusu (Calis, Gelis), Adamas, Iridia, Gravis |
 
 Ek gezegenlere, DLC'leri açıksa oyunun küçük Ceres, Prehistorik ve Su asteroitleri de girer. Ayarlar yalnızca yeni kolonilerde etkilidir. Daha çok gezegen, daha yavaş dünya üretimi ve daha çok bellek demektir.
 
-## Eski Yurt ve uyduları
+## Veterra ve uyduları
 
-**Eski Yurt** ılıman, ormanlık bir gezegen. Yüzeyden derine inen, gökyüzüne açık bir füze kuyusu var; dibinde çalışan bir roket platformu duruyor ve yandan tesise bağlanıyor. Yüzeyinde düşmüş uydular ve eski bir iniş rampası, dibinde terk edilmiş ama hâlâ yaşanabilir bir tesis var: yatakhane, tuvalet, yemekhane, mutfak, revir, laboratuvar, enerji, oksijen, su ve tarım odaları. Üst katlara elektrik gitmesi için merdiven boşluğundaki kopuk kabloların onarılması gerekir. En alt katta üç deney odası bulunur; her birinde dolu bir zihinsel kararsızlaştırıcı, bir uyku podu ve bir erzak kutusu var. Çevresinde 3 altıgen uzakta, birbirinin karşısında iki küçük uydu döner:
+**Veterra** ılıman, ormanlık bir gezegen. Yüzeyden derine inen, gökyüzüne açık bir füze kuyusu var; dibinde çalışan bir roket platformu duruyor ve yandan tesise bağlanıyor. Yüzeyinde düşmüş uydular ve eski bir iniş rampası, dibinde terk edilmiş ama hâlâ yaşanabilir bir tesis var: yatakhane, tuvalet, yemekhane, mutfak, revir, laboratuvar, enerji, oksijen, su ve tarım odaları. Üst katlara elektrik gitmesi için merdiven boşluğundaki kopuk kabloların onarılması gerekir. En alt katta üç deney odası bulunur; her birinde dolu bir zihinsel kararsızlaştırıcı, bir uyku podu ve bir erzak kutusu var. Çevresinde 3 altıgen uzakta, birbirinin karşısında iki küçük uydu döner:
 
-- **Tozak**: regolit ve kum, merkezinde sınırlı miktarda kireç.
-- **Buzul**: kar ve buz, merkezinde sınırlı miktarda oksilit.
+- **Calis**: regolit ve kum, merkezinde sınırlı miktarda kireç.
+- **Gelis**: kar ve buz, merkezinde sınırlı miktarda oksilit.
 
 İki uyduda da tek odalık birer kazı evi ve içinde bir kararsızlaştırıcı şarjı bulunur.
 
 Uydular her 10 döngüde 1 altıgen ilerler, tam tur 180 döngü sürer. Üstlerindeki, yörüngelerindeki ve onlara giden roketler uyduyla birlikte güncellenir. Uçuş sırasında uydu uzaklaşabilir; dönüş için biraz fazla yakıt almak iyi olur. Üçü oyunun dünya karıştırma ayarlarından tek seçenekle kapatılır.
 
-## Elmas Boğaz
+## Adamas
 
 Haritanın dış halkalarında, hidrojen roketi olanlar için. Krater gölünün altındaki volkan erimiş karbon püskürtür; üstünde Gravitas'tan kalma nükleer bir elmas fabrikası durur. Reaktörün ışıması radbolta, radbolt ile karbon da elmasa dönüşür. Elmas, uzay madenciliğindeki matkap uçlarının yakıtıdır.
 
@@ -44,13 +44,13 @@ Tesis bozuktur ama tamir edilebilir: 13 kırık yapı, 32 kopuk kablo, boru ve r
 
 Tesisin kurulu hâli yalnızca hesapla denetlendi, oyun içinde henüz çalıştırılmadı.
 
-## İridyum Gezegeni
+## Iridia
 
 Haritanın dış halkalarında, lavla kaplı küçük bir gezegen. İridyum magmanın sıcaklığında erimediği için lavdan sütun hâlinde çıkar. Abisalit kabuklu adaların içinde iridyum yatakları ve seyrek ama büyük püsküren bir iridyum volkanı bulunur. İridyumu yalnızca en iyi kazı becerileri olan kopyalar kazabilir. Oyun içinde henüz denenmedi.
 
-## Gravitas'ın Ana Gezegeni
+## Gravis
 
-Bir zamanlar Gravitas'ın merkezi olan, baştan başa kolonileştirilmiş bir gezegen. Bir meteor şehrin ortasına çarpmış ve kimse kurtulamamış; meteor hâlâ ana caddede duruyor. Yüzeyi bozuk güneş panelleri kaplar, tek giriş sol kenardaki küçük basınç kapılı binadır.
+Gravitas'ın ana gezegeni: bir zamanlar şirketin merkezi olan, baştan başa kolonileştirilmiş bir gezegen. Bir meteor şehrin ortasına çarpmış ve kimse kurtulamamış; meteor hâlâ ana caddede duruyor. Yüzeyi bozuk güneş panelleri kaplar, tek giriş sol kenardaki küçük basınç kapılı binadır.
 
 En dipte, kazılamayan bir kabuğun içinde **tohum kasası** var. Dış kapısı müdür odasındaki, iç kapısı güvenlik odasındaki şalterle açılır. Kasadaki 8 kutuda buz buğdayı, nosh fasulyesi, pincha biberi, dikenli çiçek, karanlık mantarı, su marulu, kamış ve şifalı zambağın 10 mutasyonunun her birinden 50'şer tohum bulunur; yanlarındaki kaidelerde o bitkinin normal tohumu durur. Mutant bitkiler yeni tohum vermez ve yaşamak için ışınım ister.
 
@@ -76,5 +76,7 @@ Derleme, modu oyunun `mods\Dev\BuyukGalaksi` klasörüne kopyalar.
 ## Lisans
 
 [MIT](LICENSE). Asıl kodun telif hakkı Mike Brown'a aittir. Kullanılan kütüphane: [PLib](https://github.com/peterhaneve/ONIMods) (Peter Han).
+
+`anim/` klasöründeki gezegen simgeleri Klei Entertainment'ın oyundaki çizimlerinden uyarlanmıştır ve MIT lisansının kapsamında değildir; hakları Klei'ye aittir.
 
 Bu proje Klei Entertainment ile bağlantılı değildir.
