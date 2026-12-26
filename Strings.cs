@@ -4,6 +4,12 @@ namespace CGSM;
 
 public static class Strings {
     public static class UI {
+        public static class CGSM_FLEET {
+            public static LocString FOUND = "Derelict ship found: {0}";
+            public static LocString FOUND_TOOLTIP = "It drifts without a crew, but there is fuel left.\n\nDock with it and send a Duplicant on board to take control of it.";
+            public static LocString VIGIL_LOG = "<b>Observation ship Vigil, last entry</b>\n\nWe saw it coming eleven days ahead. We sent the numbers down to Gravis four times. The fourth time they asked us to stop.\n\nAfter the impact we counted the ships that got away. Five. I kept the telescope on them for as long as there was power, and wrote down where each of them went quiet:\n\n<b>Semina</b> had the seeds. <b>Sanitas</b> had the sick. <b>Fossor</b> was late, and still full of diamonds. <b>Nidus</b> had the eggs. <b>Aurea</b> had the director.\n\nNone of them answered. If you can read this, go and look. Someone should.\n\n<i>The positions of the other ships have been added to the starmap.</i>";
+        }
+
         public static class FRONTEND {
             public static class CGSM {
                 public static LocString STARMAP_OPT = "Starmap radius";
@@ -23,6 +29,9 @@ public static class Strings {
 
                 public static LocString MINIBASE_FE_WORLDS_OPT = "Use MiniBase FE worlds?";
                 public static LocString MINIBASE_FE_WORLDS_OPT_DESC = "Use MiniBase Forever Edition worlds for matching planetoids in the Scramble DLCs menu.";
+
+                public static LocString FLEET_OPT = "Derelict ships";
+                public static LocString FLEET_OPT_DESC = "Six rockets without a crew drift through space, waiting to be found. You dock with them, so this needs the Rocketry Expanded mod and does nothing without it.";
 
                 public static LocString ADDITIONAL_PLANET_CAT = "Additional Planetoids";
                 public static LocString SPACE_POIS_CAT = "Space POIs";

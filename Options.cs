@@ -40,6 +40,10 @@ public sealed class Options /* : IOptions */ {
     [JsonProperty]
     public bool useMiniBaseFEWorlds { get; set; }
 
+    [Option("STRINGS.UI.FRONTEND.CGSM.FLEET_OPT", "STRINGS.UI.FRONTEND.CGSM.FLEET_OPT_DESC")]
+    [JsonProperty]
+    public bool derelictFleet { get; set; }
+
     [Option("STRINGS.UI.FRONTEND.CGSM.SCALE_POIS_OPT", "STRINGS.UI.FRONTEND.CGSM.SCALE_POIS_OPT_DESC", "STRINGS.UI.FRONTEND.CGSM.SPACE_POIS_CAT")]
     [JsonProperty]
     public bool scalePOIsWithRadius { get; set; }
@@ -165,6 +169,7 @@ public sealed class Options /* : IOptions */ {
         startPlanetoid = StartPlanetoidType.Marshy;
         warpPlanetoid = WarpPlanetoidType.Desolands;
         useMiniBaseFEWorlds = false;
+        derelictFleet = true;
 
         numArtifactPOIs = 4;
         carbonAsteroid = true;

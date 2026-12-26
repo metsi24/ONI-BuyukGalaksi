@@ -22,6 +22,7 @@ Bu mod, **Mike Brown**'ın [**Cluster Generation Settings Manager (CGSM)**](http
 | Uzay kaynakları | her türden bir tane | harita büyüdükçe çoğalır (kapatılabilir) |
 | Yıldız haritasında uzaklaşma | oyunun sınırı | harita boyutuna göre artar |
 | Yeni gezegenler | yok | Veterra ve çevresinde dönen iki uydusu (Calis, Gelis), Adamas, Iridia, Gravis |
+| Sahipsiz gemiler | yok | altı tane, Rocketry Expanded kuruluysa |
 
 Ek gezegenlere, DLC'leri açıksa oyunun küçük Ceres, Prehistorik ve Su asteroitleri de girer. Ayarlar yalnızca yeni kolonilerde etkilidir. Daha çok gezegen, daha yavaş dünya üretimi ve daha çok bellek demektir.
 
@@ -56,10 +57,30 @@ En dipte, kazılamayan bir kabuğun içinde **tohum kasası** var. Dış kapıs�
 
 Güneş panelleri enerji salonundaki bataryalara bağlıdır ve tamir edilebilir. Öbür odalardaki makineler bağlı değildir. Gezegen ve kasa oyun içinde henüz denenmedi.
 
+## Gravis Filosu
+
+Meteorun düştüğü gün Gravis'ten kaçan ve mürettebatı uzayda ölen altı roket. **Rocketry Expanded** modu açıksa ortaya çıkarlar, çünkü içlerine o modun kenetlenme kapısından girilir. Ayarlardan kapatılabilir.
+
+| Gemi | Neydi | İçinde ne var |
+|---|---|---|
+| Vigil | gözlem gemisi | 200 veri bankası; terminalindeki kayıt öbür beş geminin yerini açar |
+| Semina | tohum kargosu | oyundaki her tohumdan 5 tane, buz buğdayı ve nosh fasulyesinden 50'şer |
+| Sanitas | hastane | zombi sporu dolu hava, bir serum, bir kararsızlaştırıcı şarjı, 27 ton ağartma taşı |
+| Fossor | maden gemisi | gövdesine saplanmış meteor, 6 ton elmas, iki uzay giysisi |
+| Nidus | yumurta bankası | küçük bir ekosistem; kehribarda 10 cam geyik, 10 altın taçlı bammoth ve 10 kristal ışık böceği yumurtası; yarısı abisalit yarısı elmas dolu depo |
+| Aurea | müdürün yatı | dört Gravitas eseri |
+
+- Gemiler haritada, bulundukları altıgen açılınca görünür. En yakın gezegene yolu en çok 6 altıgendir ve yakıtları o yoldan 3 altıgen fazlasına yeter.
+- İçine en az bir kopya girene kadar gemiye rota verilemez. İnmek için hedef gezegende boş bir roket platformu gerekir.
+- Kehribardaki yumurtalar blok kazılana kadar ne çatlar ne bozulur. Buz DLC'si kapalıysa geyik ve bammoth yerine metal hatch ve plastik drecko yumurtası çıkar.
+
+Gemiler oyun içinde henüz denenmedi.
+
 ## Gereksinimler
 
 - Oxygen Not Included, 766861 veya üstü sürüm
 - Spaced Out! DLC'si
+- İsteğe bağlı: Rocketry Expanded (Gravis Filosu için)
 
 CGSM veya Cluster Generation Manager (CGM) ile birlikte kullanmayın; üçü de galaksi üretimini değiştirir.
 
