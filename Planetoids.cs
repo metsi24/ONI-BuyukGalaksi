@@ -133,6 +133,7 @@ public enum PlanetoidType {
     RimeMoon = 74,
     DiamondStrait = 75,
     IridiumMoonlet = 76,
+    GravitasHome = 77,
     // MiniBase Forever Edition
     MiniBase = 47,
     MiniBaseOily = 48,
@@ -681,6 +682,10 @@ public static class PlanetoidInfos {
             {PlanetoidType.IridiumMoonlet, new PlanetoidInfo(PlanetoidType.IridiumMoonlet,
                 new Dictionary<PlanetoidCategory, string>{
                     {PlanetoidCategory.Other, "worlds/CGSM.IridiumMoonlet"},
+                })},
+            {PlanetoidType.GravitasHome, new PlanetoidInfo(PlanetoidType.GravitasHome,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "worlds/CGSM.GravitasHome"},
                 })},
         };
 

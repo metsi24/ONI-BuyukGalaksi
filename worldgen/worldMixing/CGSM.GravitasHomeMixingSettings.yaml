@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.CGSM.GRAVITASHOME_NAME
+description: STRINGS.WORLDS.CGSM.GRAVITASHOME_DESC
+forbiddenClusterTags: []
+icon: asteroid_lab_kanim
+world: worlds/CGSM.GravitasHome

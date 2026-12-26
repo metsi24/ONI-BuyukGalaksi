@@ -18,10 +18,10 @@ Bu mod, **Mike Brown**'ın [**Cluster Generation Settings Manager (CGSM)**](http
 | | CGSM | Büyük Galaksi |
 |---|---|---|
 | Harita yarıçapı | 14–20 (varsayılan 17) | 14–30 (varsayılan 22) |
-| Ek gezegen sayısı | en çok 9, sabit | 6–23, ayarlanabilir (varsayılan 19) |
+| Ek gezegen sayısı | en çok 9, sabit | 6–24, ayarlanabilir (varsayılan 20) |
 | Uzay kaynakları | her türden bir tane | harita büyüdükçe çoğalır (kapatılabilir) |
 | Yıldız haritasında uzaklaşma | oyunun sınırı | harita boyutuna göre artar |
-| Yeni gezegenler | yok | Eski Yurt ve çevresinde dönen iki uydusu, Elmas Boğaz, İridyum Gezegeni |
+| Yeni gezegenler | yok | Eski Yurt ve çevresinde dönen iki uydusu, Elmas Boğaz, İridyum Gezegeni, Gravitas'ın Ana Gezegeni |
 
 Ek gezegenlere, DLC'leri açıksa oyunun küçük Ceres, Prehistorik ve Su asteroitleri de girer. Ayarlar yalnızca yeni kolonilerde etkilidir. Daha çok gezegen, daha yavaş dünya üretimi ve daha çok bellek demektir.
 
@@ -47,6 +47,14 @@ Tesisin kurulu hâli yalnızca hesapla denetlendi, oyun içinde henüz çalışt
 ## İridyum Gezegeni
 
 Haritanın dış halkalarında, lavla kaplı küçük bir gezegen. İridyum magmanın sıcaklığında erimediği için lavdan sütun hâlinde çıkar. Abisalit kabuklu adaların içinde iridyum yatakları ve seyrek ama büyük püsküren bir iridyum volkanı bulunur. İridyumu yalnızca en iyi kazı becerileri olan kopyalar kazabilir. Oyun içinde henüz denenmedi.
+
+## Gravitas'ın Ana Gezegeni
+
+Bir zamanlar Gravitas'ın merkezi olan, baştan başa kolonileştirilmiş bir gezegen. Bir meteor şehrin ortasına çarpmış ve kimse kurtulamamış; meteor hâlâ ana caddede duruyor. Yüzeyi bozuk güneş panelleri kaplar, tek giriş sol kenardaki küçük basınç kapılı binadır.
+
+En dipte, kazılamayan bir kabuğun içinde **tohum kasası** var. Dış kapısı müdür odasındaki, iç kapısı güvenlik odasındaki şalterle açılır. Kasadaki 8 kutuda buz buğdayı, nosh fasulyesi, pincha biberi, dikenli çiçek, karanlık mantarı, su marulu, kamış ve şifalı zambağın 10 mutasyonunun her birinden 50'şer tohum bulunur; yanlarındaki kaidelerde o bitkinin normal tohumu durur. Mutant bitkiler yeni tohum vermez ve yaşamak için ışınım ister.
+
+Güneş panelleri enerji salonundaki bataryalara bağlıdır ve tamir edilebilir. Öbür odalardaki makineler bağlı değildir. Gezegen ve kasa oyun içinde henüz denenmedi.
 
 ## Gereksinimler
 

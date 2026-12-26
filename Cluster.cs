@@ -143,6 +143,10 @@ public class Cluster {
         this.others.Add(new PlanetoidPlacement(PlanetoidType.IridiumMoonlet, PlanetoidCategory.Other,
                                                outerPlanetBuffer(opts), this.radius - 6,
                                                this.radius - 2, false));
+        // Farther than the usual planetoids, but short of the rim: its seeds are worth a long trip.
+        this.others.Add(new PlanetoidPlacement(PlanetoidType.GravitasHome, PlanetoidCategory.Other,
+                                               outerPlanetBuffer(opts), Math.Max(5, this.radius - 10),
+                                               this.radius - 4, false));
         int numWithoutMoons = opts.numOtherPlanetoids - MoonSystem.MoonWorldPaths.Length;
 
         foreach (var planetoidType in OtherPlanetoidOrder) {

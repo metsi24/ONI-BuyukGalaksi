@@ -78,6 +78,9 @@ public static class Strings {
             public static LocString IRIDIUMMOONLET_NAME = "Iridium Asteroid";
             public static LocString IRIDIUMMOONLET_DESC = "A small, distant planetoid covered by a sea of magma.\n\n<smallcaps>Iridium withstands the heat of magma, so spires of it rise out of the lava. More lies in the shielded islands below, next to a volcano that erupts with Molten Iridium. Only Duplicants with the best digging skills can mine it.</smallcaps>";
 
+            public static LocString GRAVITASHOME_NAME = "Gravitas Homeworld";
+            public static LocString GRAVITASHOME_DESC = "The planetoid Gravitas called home, built over from rim to rim.\n\n<smallcaps>A meteor hit the city and nobody got out. It is still stuck in the main street, below a field of shattered Solar Panels. The only way in is a small airlock at the edge. At the very bottom, behind two doors that lock from offices far above, Gravitas kept mutant seeds of its most important plants.</smallcaps>";
+
             public static LocString BAATOR_OILYSWAMPY_NAME = "Baator Oily Swampy Asteroid";
             public static LocString BAATOR_OILYSWAMPY_DESC = "The Oily Swampy Asteroid from the Baator mod";
 
