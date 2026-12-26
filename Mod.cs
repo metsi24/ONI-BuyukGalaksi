@@ -21,6 +21,7 @@ public class Mod : UserMod2
         LocString.CreateLocStringKeys(typeof(Strings.UI));
         LocString.CreateLocStringKeys(typeof(Strings.CLUSTER_NAMES));
         LocString.CreateLocStringKeys(typeof(Strings.WORLDS));
+        LocString.CreateLocStringKeys(typeof(Strings.CREATURES));
         new PLocalization().Register();
         new POptions().RegisterOptions(this, typeof(Options));
 

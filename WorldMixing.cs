@@ -84,6 +84,11 @@ public class WorldMixing
             var disabledWorldIdentities = new HashSet<string>(StringComparer.OrdinalIgnoreCase);
             foreach (var wp in disabledWorldPaths)
                 disabledWorldIdentities.Add(GetWorldIdentityKey(wp));
+            // the moons have no setting of their own
+            if (disabledWorldIdentities.Contains(GetWorldIdentityKey(MoonSystem.CenterWorldPath))) {
+                foreach (var moon in MoonSystem.MoonWorldPaths)
+                    disabledWorldIdentities.Add(GetWorldIdentityKey(moon));
+            }
 
             // Remove from the end to avoid index shifts.
             for (int i = clusterLayout.worldPlacements.Count - 1; i >= 0; --i) {

@@ -18,11 +18,31 @@ Bu mod, **Mike Brown**'ın [**Cluster Generation Settings Manager (CGSM)**](http
 | | CGSM | Büyük Galaksi |
 |---|---|---|
 | Harita yarıçapı | 14–20 (varsayılan 17) | 14–30 (varsayılan 22) |
-| Ek gezegen sayısı | en çok 9, sabit | 6–18, ayarlanabilir (varsayılan 14) |
+| Ek gezegen sayısı | en çok 9, sabit | 6–22, ayarlanabilir (varsayılan 18) |
 | Uzay kaynakları | her türden bir tane | harita büyüdükçe çoğalır (kapatılabilir) |
 | Yıldız haritasında uzaklaşma | oyunun sınırı | harita boyutuna göre artar |
+| Yeni gezegenler | yok | Eski Yurt ve çevresinde dönen iki uydusu, Elmas Boğaz |
 
 Ek gezegenlere, DLC'leri açıksa oyunun küçük Ceres, Prehistorik ve Su asteroitleri de girer. Ayarlar yalnızca yeni kolonilerde etkilidir. Daha çok gezegen, daha yavaş dünya üretimi ve daha çok bellek demektir.
+
+## Eski Yurt ve uyduları
+
+**Eski Yurt** ılıman, ormanlık bir gezegen. Yüzeyden derine inen, gökyüzüne açık bir füze kuyusu var; dibinde çalışan bir roket platformu duruyor ve yandan tesise bağlanıyor. Yüzeyinde düşmüş uydular ve eski bir iniş rampası, dibinde terk edilmiş ama hâlâ yaşanabilir bir tesis var: yatakhane, tuvalet, yemekhane, mutfak, revir, laboratuvar, enerji, oksijen, su ve tarım odaları. Üst katlara elektrik gitmesi için merdiven boşluğundaki kopuk kabloların onarılması gerekir. En alt katta üç deney odası bulunur; her birinde dolu bir zihinsel kararsızlaştırıcı, bir uyku podu ve bir erzak kutusu var. Çevresinde 3 altıgen uzakta, birbirinin karşısında iki küçük uydu döner:
+
+- **Tozak**: regolit ve kum, merkezinde sınırlı miktarda kireç.
+- **Buzul**: kar ve buz, merkezinde sınırlı miktarda oksilit.
+
+İki uyduda da tek odalık birer kazı evi ve içinde bir kararsızlaştırıcı şarjı bulunur.
+
+Uydular her 10 döngüde 1 altıgen ilerler, tam tur 180 döngü sürer. Üstlerindeki, yörüngelerindeki ve onlara giden roketler uyduyla birlikte güncellenir. Uçuş sırasında uydu uzaklaşabilir; dönüş için biraz fazla yakıt almak iyi olur. Üçü oyunun dünya karıştırma ayarlarından tek seçenekle kapatılır.
+
+## Elmas Boğaz
+
+Haritanın dış halkalarında, hidrojen roketi olanlar için. Krater gölünün altındaki volkan erimiş karbon püskürtür; üstünde Gravitas'tan kalma nükleer bir elmas fabrikası durur. Reaktörün ışıması radbolta, radbolt ile karbon da elmasa dönüşür. Elmas, uzay madenciliğindeki matkap uçlarının yakıtıdır.
+
+Tesis bozuktur ama tamir edilebilir: 13 kırık yapı, 32 kopuk kablo, boru ve ray parçası, eksik merdivenler ve kurumuş bir petrol kilidi vardır. Çelik, süper soğutucu ve zenginleştirilmiş uranyum getirin. Reaktör sağlamdır, depoda deneme için 60 kg yakıt durur. Yakıt rampadan rayla iner, elmas rampaya rayla çıkar.
+
+Tesisin kurulu hâli yalnızca hesapla denetlendi, oyun içinde henüz çalıştırılmadı.
 
 ## Gereksinimler
 

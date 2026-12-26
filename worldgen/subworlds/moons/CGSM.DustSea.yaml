@@ -1,0 +1,18 @@
+biomeNoise: expansion1::noise/LayeredNoise
+temperatureRange: HumanWarm
+borderOverride: regolith
+minChildCount: 2
+density:
+  min: 30
+  max: 40
+avoidRadius: 50.0
+sampleBehaviour: PoissonDisk
+biomes:
+  - name: biomes2/CGSMMoons/DustSea
+    weight: 1
+    tags:
+      - Mole
+features: []
+tags:
+  - IgnoreCaveOverride
+zoneType: Barren

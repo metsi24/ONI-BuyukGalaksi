@@ -40,6 +40,17 @@ public static class Strings {
         }
     }
 
+    public static class CREATURES {
+        public static class SPECIES {
+            public static class GEYSER {
+                public static class MOLTEN_CARBON {
+                    public static LocString NAME = "Carbon Volcano";
+                    public static LocString DESC = "A large volcano that periodically erupts with Liquid Carbon.";
+                }
+            }
+        }
+    }
+
     public static class WORLDS {
         public static class CGSM {
             public static LocString MARSHYMOONLET_NAME = "Marshy Asteroid(cgsm)";
@@ -47,6 +58,18 @@ public static class Strings {
 
             public static LocString TUNDRAMOONLET_NAME = "Tundra Asteroid(cgsm)";
             public static LocString TUNDRAMOONLET_DESC = "A small frozen planetoid with sub-zero temperatures.\n\n<smallcaps>Duplicants that travel to Tundra Asteroids will need to wear protective gear due to its harsh environment.</smallcaps>. (customized by CGSM)";
+
+            public static LocString OLDHOME_NAME = "Eski Yurt";
+            public static LocString OLDHOME_DESC = "A mild, forested planetoid with two moons.\n\n<smallcaps>Someone ran experiments here. A silo with a working rocket platform leads down to an abandoned habitat, with everything a small crew needs once its broken wires are repaired. The test subjects are still asleep below it. The moons Tozak and Buzul circle Eski Yurt on opposite sides, moving on by one hex every 10 cycles and taking 180 cycles for a full turn. Rockets that land on a moon or wait in its orbit travel along with it.</smallcaps>";
+
+            public static LocString LIMEMOON_NAME = "Tozak";
+            public static LocString LIMEMOON_DESC = "A small, dusty moon of Eski Yurt that moves on by one hex every 10 cycles.\n\n<smallcaps>Regolith and sand all the way down to an old sea bed, which holds a limited deposit of Lime.</smallcaps>";
+
+            public static LocString RIMEMOON_NAME = "Buzul";
+            public static LocString RIMEMOON_DESC = "A small, frozen moon of Eski Yurt that moves on by one hex every 10 cycles.\n\n<smallcaps>Oxylite froze into the center of this moon a long time ago. There is only so much of it.</smallcaps>";
+
+            public static LocString DIAMONDSTRAIT_NAME = "Elmas Boğaz";
+            public static LocString DIAMONDSTRAIT_DESC = "A distant planetoid with a carbon volcano deep below a crater lake.\n\n<smallcaps>Gravitas pressed the volcano's carbon into diamonds here, with radbolts from a nuclear reactor. The carbon was free, the uranium came by rocket. When the rockets stopped, the reactor went cold and the crew left, all but one. The factory is broken, but not beyond repair. Bring Steel, Super Coolant and Enriched Uranium.</smallcaps>";
 
             public static LocString BAATOR_OILYSWAMPY_NAME = "Baator Oily Swampy Asteroid";
             public static LocString BAATOR_OILYSWAMPY_DESC = "The Oily Swampy Asteroid from the Baator mod";

@@ -1,0 +1,147 @@
+# Center of the moon system. Mild and wet, with nothing hot in it: no magma core, no volcanoes and
+# no meteors, so that whatever is built here isn't fighting the planetoid.
+name: STRINGS.WORLDS.CGSM.OLDHOME_NAME
+description: STRINGS.WORLDS.CGSM.OLDHOME_DESC
+nameTables: [ FOREST ]
+asteroidIcon: asteroid_forest_rocket_kanim
+disableWorldTraits: true
+
+worldTraitScale: 0.20
+worldsize:
+  X: 128
+  Y: 153
+layoutMethod: PowerTree
+
+defaultsOverrides:
+  data:
+    DrawWorldBorderForce: false
+    DrawWorldBorder: true
+    WorldBorderThickness: 5
+    WorldBorderRange: 2
+    OverworldDensityMin: 18
+    OverworldDensityMax: 18
+    OverworldAvoidRadius: 5
+    OverworldSampleBehaviour: PoissonDisk
+    POIPadding: 1
+  startingWorldElements: [] # not a start world
+
+fixedTraits:
+  - sunlightMed
+  - cosmicRadiationLow
+
+subworldFiles:
+  - name: subworlds/space/Space
+  - name: expansion1::subworlds/space/SpaceWithBorder
+  - name: expansion1::subworlds/forest/med_ForestSurface
+  - name: expansion1::subworlds/forest/med_Forest
+    minCount: 2
+  - name: subworlds/forest/ForestMiniWater
+    minCount: 1
+  - name: subworlds/forest/ForestMiniOxy
+    minCount: 1
+  - name: subworlds/forest/ForestMiniMetal
+    minCount: 1
+  - name: subworlds/barren/BarrenGranite
+  - name: expansion1::subworlds/barren/CoalyGranite
+
+unknownCellsAllowedSubworlds:
+  - tagcommand: Default
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/forest/med_Forest
+      - subworlds/forest/ForestMiniWater
+      - subworlds/forest/ForestMiniOxy
+      - subworlds/forest/ForestMiniMetal
+  # the ruins are down here
+  - tagcommand: DistanceFromTag
+    tag: AtDepths
+    minDistance: 1
+    maxDistance: 1
+    command: Replace
+    subworldNames:
+      - subworlds/barren/BarrenGranite
+  - tagcommand: AtTag
+    tag: AtDepths
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/barren/CoalyGranite
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 2
+    maxDistance: 2
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/forest/med_ForestSurface
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 1
+    maxDistance: 1
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/space/SpaceWithBorder
+  - tagcommand: AtTag
+    tag: AtSurface
+    command: Replace
+    subworldNames:
+      - subworlds/space/Space
+
+worldTemplateRules:
+  # A silo next to the habitat, open to the sky, with a working rocket platform at the bottom and
+  # a passage to the control room on the top floor
+  - names:
+      - poi/moons/CGSM_silo
+    listRule: GuaranteeOne
+    priority: 290
+    overridePlacement: { X: 106, Y: 51 }
+  # What came down around it
+  - names:
+      - expansion1::poi/regolith/landing_pad
+      - expansion1::poi/traits/crashed_satellite1
+      - expansion1::poi/traits/crashed_satellite3
+    listRule: TryAll
+    priority: 150
+    useRelaxedFiltering: true
+    allowExtremeTemperatureOverlap: true
+    allowedCellsFilter:
+      - command: Replace
+        tagcommand: DistanceFromTag
+        tag: AtSurface
+        minDistance: 2
+        maxDistance: 2
+  # The abandoned habitat: quarters, washroom, mess hall, kitchen, sick bay, lab, power, oxygen,
+  # water and a farm. It works again once the wires in the ladder shaft are repaired.
+  # Below it are the test chambers: three charged Neural Vacillators, each with a cryotank and a
+  # ration box.
+  - names:
+      - poi/moons/CGSM_habitat
+    listRule: GuaranteeOne
+    priority: 300
+    overridePlacement: { X: 64, Y: 21 }
+  # Cold polluted water for the trees and the farms, natural gas for power
+  - names:
+      - expansion1::poi/poi_geyser_dirty_slush
+    listRule: GuaranteeOne
+    priority: 170
+    allowExtremeTemperatureOverlap: true
+    allowedCellsFilter:
+      - command: Replace
+        zoneTypes: [ Forest ]
+      - command: ExceptWith
+        tagcommand: DistanceFromTag
+        tag: AtSurface
+        minDistance: 0
+        maxDistance: 2
+  - names:
+      - geysers/methane
+    listRule: GuaranteeOne
+    priority: 160
+    useRelaxedFiltering: true
+    allowExtremeTemperatureOverlap: true
+    allowedCellsFilter:
+      - command: Replace
+        tagcommand: DistanceFromTag
+        tag: AtDepths
+        minDistance: 0
+        maxDistance: 2
+      - command: ExceptWith
+        zoneTypes: [ Space ]

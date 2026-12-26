@@ -127,6 +127,11 @@ public enum PlanetoidType {
     CeresMixing = 69,
     PrehistoricMixing = 70,
     AquaticMixing = 71,
+    // our own planetoid and the two moons that travel around it
+    OldHome = 72,
+    LimeMoon = 73,
+    RimeMoon = 74,
+    DiamondStrait = 75,
     // MiniBase Forever Edition
     MiniBase = 47,
     MiniBaseOily = 48,
@@ -653,6 +658,25 @@ public static class PlanetoidInfos {
                 new Dictionary<PlanetoidCategory, string>{
                     {PlanetoidCategory.Other, "dlc5::worlds/MixingAquaticAsteroid"},
                 }, "DLC5_ID")},
+
+            // moon system
+            {PlanetoidType.OldHome, new PlanetoidInfo(PlanetoidType.OldHome,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "worlds/CGSM.OldHome"},
+                })},
+            {PlanetoidType.LimeMoon, new PlanetoidInfo(PlanetoidType.LimeMoon,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "worlds/CGSM.LimeMoon"},
+                })},
+            {PlanetoidType.RimeMoon, new PlanetoidInfo(PlanetoidType.RimeMoon,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "worlds/CGSM.RimeMoon"},
+                })},
+
+            {PlanetoidType.DiamondStrait, new PlanetoidInfo(PlanetoidType.DiamondStrait,
+                new Dictionary<PlanetoidCategory, string>{
+                    {PlanetoidCategory.Other, "worlds/CGSM.DiamondStrait"},
+                })},
         };
 
     private static readonly Dictionary<string, PlanetoidCategory> worldPathToCategory = BuildWorldPathToCategoryIndex();
@@ -827,7 +851,9 @@ public class PlanetoidPlacement {
         yamlContent.Append(string.Format("    min: {0}\n", this.minRadius));
         yamlContent.Append(string.Format("    max: {0}\n", this.maxRadius));
 
-        if (this.planetoid.category == PlanetoidCategory.Other) {
+        // The moon system only works as a whole, so none of it can be swapped for another planetoid.
+        if (this.planetoid.category == PlanetoidCategory.Other
+            && !MoonSystem.Contains(this.planetoid.Type())) {
             // WorldMixing slots in Klei cluster YAMLs often have extra rules (templates, seasons,
             // subworlds, etc). We emit the common required tags plus any world-specific extras
             // (based on MiniClusterFlippedStart.yaml).

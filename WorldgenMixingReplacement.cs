@@ -321,6 +321,9 @@ public static class WorldgenMixingReplacement
         if (ctx.pinnedPlacements.Contains(wp))
             return false;
 
+        if (MoonSystem.IsPartOfSystem(wp.world))
+            return false;
+
         // Extra paranoia (should be redundant with pinnedPlacements).
         if (Planetoids.IsStartWorld(wp, ctx.startWorldPath) || Planetoids.IsWarpWorld(wp.world)) {
             return false;
@@ -410,6 +413,12 @@ public static class WorldgenMixingReplacement
 
                 // Respect forbidden cluster tags (stock behavior).
                 if (clusterLayout.HasAnyTags(mixingSettings.forbiddenClusterTags)) {
+                    continue;
+                }
+
+                // Other clusters have no moons to go with it.
+                if (MoonSystem.IsPartOfSystem(mixingSettings.world)
+                    && !clusterLayout.worldPlacements.Any(wp => MoonSystem.IsPartOfSystem(wp.world))) {
                     continue;
                 }
 

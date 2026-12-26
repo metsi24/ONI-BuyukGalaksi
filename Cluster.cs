@@ -129,8 +129,20 @@ public class Cluster {
         int outerCount = 0;
         bool innerAdded = false;
 
+        // Goes first so that it gets its spot before the starmap fills up. Its moons are placed by
+        // MoonPlacement and take no room from the others.
+        this.others.Add(new PlanetoidPlacement(PlanetoidType.OldHome, PlanetoidCategory.Other,
+                                               OrbitMath.MinWorldDistance - 1,
+                                               OrbitMath.MinWorldDistance,
+                                               Math.Min(this.radius - 5, 11), false));
+        // Meant for hydrogen rockets, so it stays far out.
+        this.others.Add(new PlanetoidPlacement(PlanetoidType.DiamondStrait, PlanetoidCategory.Other,
+                                               outerPlanetBuffer(opts), this.radius - 6,
+                                               this.radius - 2, false));
+        int numWithoutMoons = opts.numOtherPlanetoids - MoonSystem.MoonWorldPaths.Length;
+
         foreach (var planetoidType in OtherPlanetoidOrder) {
-            if (this.others.Count >= opts.numOtherPlanetoids) {
+            if (this.others.Count >= numWithoutMoons) {
                 break;
             }
             if (!canAddOtherPlanet(planetoidType)) {
@@ -152,6 +164,12 @@ public class Cluster {
             outerCount++;
             this.others.Add(new PlanetoidPlacement(planetoidType, PlanetoidCategory.Other,
                                                    outerPlanetBuffer(opts), 5, maxRing, false));
+        }
+
+        foreach (var moon in new[] { PlanetoidType.LimeMoon, PlanetoidType.RimeMoon }) {
+            this.others.Add(new PlanetoidPlacement(moon, PlanetoidCategory.Other, 2,
+                                                   OrbitMath.MinWorldDistance - OrbitMath.Radius,
+                                                   this.radius - 2, false));
         }
     }
 

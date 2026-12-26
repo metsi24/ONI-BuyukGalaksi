@@ -1,0 +1,73 @@
+name: STRINGS.WORLDS.CGSM.RIMEMOON_NAME
+description: STRINGS.WORLDS.CGSM.RIMEMOON_DESC
+nameTables: [ TUNDRA ]
+asteroidIcon: asteroid_ice_planet_kanim
+disableWorldTraits: true
+
+worldTraitScale: 0.06
+worldsize:
+  X: 64
+  Y: 96
+layoutMethod: PowerTree
+
+defaultsOverrides:
+  data:
+    DrawWorldBorderForce: false
+    DrawWorldBorder: true
+    WorldBorderThickness: 3
+    WorldBorderRange: 1
+    OverworldDensityMin: 15
+    OverworldDensityMax: 15
+    OverworldAvoidRadius: 5
+    OverworldSampleBehaviour: PoissonDisk
+    POIPadding: 1
+  startingWorldElements: [] # not a start world
+
+fixedTraits:
+  - sunlightLow
+  - cosmicRadiationMed
+
+subworldFiles:
+  - name: subworlds/space/Space
+  - name: expansion1::subworlds/frozen/FrozenSurface
+  - name: subworlds/moons/CGSM.RimeCore
+
+unknownCellsAllowedSubworlds:
+  - tagcommand: Default
+    command: Replace
+    subworldNames:
+      - subworlds/moons/CGSM.RimeCore
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 2
+    maxDistance: 2
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/frozen/FrozenSurface
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 0
+    maxDistance: 1
+    command: Replace
+    subworldNames:
+      - subworlds/space/Space
+  - tagcommand: AtTag
+    tag: AtDepths
+    command: Replace
+    subworldNames:
+      - subworlds/moons/CGSM.RimeCore
+
+worldTemplateRules:
+  - names:
+      - poi/moons/CGSM_oxylite_heart
+    listRule: GuaranteeOne
+    priority: 200
+    useRelaxedFiltering: true
+    allowExtremeTemperatureOverlap: true
+    overridePlacement: { X: 32, Y: 34 } # the center of the rock
+  # The dig crew's room, with a recharge for the Neural Vacillators on Eski Yurt
+  - names:
+      - poi/moons/CGSM_outpost_rime
+    listRule: GuaranteeOne
+    priority: 190
+    overridePlacement: { X: 17, Y: 52 }

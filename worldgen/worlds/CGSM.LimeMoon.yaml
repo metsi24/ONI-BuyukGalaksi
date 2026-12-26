@@ -1,0 +1,77 @@
+name: STRINGS.WORLDS.CGSM.LIMEMOON_NAME
+description: STRINGS.WORLDS.CGSM.LIMEMOON_DESC
+nameTables: [ REGOLITH ]
+asteroidIcon: asteroid_regolith_moonlet_kanim
+disableWorldTraits: true
+
+worldTraitScale: 0.06
+worldsize:
+  X: 64
+  Y: 96
+layoutMethod: PowerTree
+
+defaultsOverrides:
+  data:
+    DrawWorldBorderForce: false
+    DrawWorldBorder: true
+    WorldBorderThickness: 3
+    WorldBorderRange: 1
+    OverworldDensityMin: 15
+    OverworldDensityMax: 15
+    OverworldAvoidRadius: 5
+    OverworldSampleBehaviour: PoissonDisk
+    POIPadding: 1
+  startingWorldElements: [] # not a start world
+
+fixedTraits:
+  - sunlightVeryVeryHigh
+  - cosmicRadiationMed
+
+seasons:
+  - RegolithMoonMeteorShowers
+
+subworldFiles:
+  - name: subworlds/space/Space
+  - name: expansion1::subworlds/regolith/BarrenDust
+  - name: subworlds/moons/CGSM.DustSea
+  - name: subworlds/moons/CGSM.LimeCore
+
+unknownCellsAllowedSubworlds:
+  - tagcommand: Default
+    command: Replace
+    subworldNames:
+      - subworlds/moons/CGSM.DustSea
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 2
+    maxDistance: 2
+    command: Replace
+    subworldNames:
+      - expansion1::subworlds/regolith/BarrenDust
+  - tagcommand: DistanceFromTag
+    tag: AtSurface
+    minDistance: 0
+    maxDistance: 1
+    command: Replace
+    subworldNames:
+      - subworlds/space/Space
+  - tagcommand: AtTag
+    tag: AtDepths
+    command: Replace
+    subworldNames:
+      - subworlds/moons/CGSM.LimeCore
+
+worldTemplateRules:
+  - names:
+      - poi/moons/CGSM_lime_heart
+    listRule: GuaranteeOne
+    priority: 200
+    useRelaxedFiltering: true
+    allowExtremeTemperatureOverlap: true
+    overridePlacement: { X: 32, Y: 34 } # the center of the rock
+  # The dig crew's room, with a recharge for the Neural Vacillators on Eski Yurt
+  - names:
+      - poi/moons/CGSM_outpost_lime
+    listRule: GuaranteeOne
+    priority: 190
+    overridePlacement: { X: 17, Y: 52 }

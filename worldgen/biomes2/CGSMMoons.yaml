@@ -1,0 +1,44 @@
+TerrainBiomeLookupTable:
+  remove: []
+  add:
+    DustSea: # sand and regolith that was never disturbed, with a few firm layers
+    - content: Regolith
+      bandSize: 0.25
+    - content: Sand
+      bandSize: 0.35
+    - content: SandStone
+      bandSize: 0.10
+    - content: Sand
+      bandSize: 0.25
+    - content: MaficRock
+      bandSize: 0.10
+    - content: Regolith
+      bandSize: 0.20
+    - content: IronOre
+      bandSize: 0.04
+    - content: SandStone
+      bandSize: 0.15
+    LimeCore: # what is left of an old sea bed
+    - content: SedimentaryRock
+      bandSize: 0.30
+    - content: Sand
+      bandSize: 0.10
+    - content: SandStone
+      bandSize: 0.25
+    - content: Fossil
+      bandSize: 0.05
+    - content: SedimentaryRock
+      bandSize: 0.30
+    - content: MaficRock
+      bandSize: 0.15
+    RimeCore:
+    - content: Ice
+      bandSize: 0.35
+    - content: Snow
+      bandSize: 0.20
+    - content: DirtyIce
+      bandSize: 0.10
+    - content: Ice
+      bandSize: 0.30
+    - content: MaficRock
+      bandSize: 0.10

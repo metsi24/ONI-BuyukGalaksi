@@ -15,7 +15,7 @@ public sealed class Options /* : IOptions */ {
     public const int MinStarmapRadius = 14;
     public const int MaxStarmapRadius = 30;
     public const int MinOtherPlanetoids = 6;
-    public const int MaxOtherPlanetoids = 18;
+    public const int MaxOtherPlanetoids = 22;
 
     [Option("STRINGS.UI.FRONTEND.CGSM.STARMAP_OPT", "STRINGS.UI.FRONTEND.CGSM.STARMAP_OPT_DESC")]
     [Limit(MinStarmapRadius, MaxStarmapRadius)]
@@ -159,7 +159,7 @@ public sealed class Options /* : IOptions */ {
     public Options() {
         // defaults
         starmapRadius = 22;
-        numOtherPlanetoids = 14;
+        numOtherPlanetoids = 18;
         scalePOIsWithRadius = true;
 
         startPlanetoid = StartPlanetoidType.Marshy;

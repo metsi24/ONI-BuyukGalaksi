@@ -1,0 +1,5 @@
+name: STRINGS.WORLDS.CGSM.OLDHOME_NAME
+description: STRINGS.WORLDS.CGSM.OLDHOME_DESC
+forbiddenClusterTags: []
+icon: asteroid_forest_rocket_kanim
+world: worlds/CGSM.OldHome

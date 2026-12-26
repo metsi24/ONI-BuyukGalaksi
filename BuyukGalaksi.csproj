@@ -6,7 +6,7 @@
     <AssemblyName>BuyukGalaksi</AssemblyName>
     <!-- Kod CGSM'den geldiği için ad alanı aynı bırakıldı; asıl depodaki yenilikleri almak kolay olur -->
     <RootNamespace>CGSM</RootNamespace>
-    <Version>0.2.0</Version>
+    <Version>0.3.0</Version>
     <GenerateDependencyFile>false</GenerateDependencyFile>
     <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
 
