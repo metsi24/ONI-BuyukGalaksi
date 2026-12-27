@@ -1345,6 +1345,13 @@ otherEntities:
   temperature: 294.15
   units: 1
   type: Other
+- id: PropGravitasDeskPodium
+  location_x: 1
+  location_y: 2
+  element: Unobtanium
+  temperature: 294.15
+  units: 1
+  type: Other
 - id: GravitasPotPlantDead
   location_x: 2
   location_y: 2

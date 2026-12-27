@@ -19,6 +19,7 @@ internal static class DerelictFleet {
     internal class Ship {
         internal string id;
         internal string name;
+        internal Func<string> log;   // looked up when it is read, so that it can be translated
         internal SimHashes fuel;     // Vacuum: the engine runs on radbolts
         internal SimHashes oxidizer; // Vacuum: none needed
         internal string[] modules;   // from the engine to the nose
@@ -26,22 +27,28 @@ internal static class DerelictFleet {
 
     // Keep in step with tools/gravis_filosu/filo_dis.py, which checks height, speed and range.
     internal static readonly Ship[] Ships = {
-        new() { id = ScoutId, name = "Vigil", fuel = SimHashes.Steam, oxidizer = SimHashes.Vacuum, modules = new[] {
+        new() { id = ScoutId, name = "Vigil", log = () => Strings.UI.CGSM_FLEET.VIGIL_LOG,
+            fuel = SimHashes.Steam, oxidizer = SimHashes.Vacuum, modules = new[] {
             "SteamEngineCluster", "ScannerModule", "ResearchClusterModule", "BatteryModule", "SolarPanelModule",
             "HabitatModuleMedium", "NoseconeBasic" } },
-        new() { id = "semina", name = "Semina", fuel = SimHashes.Petroleum, oxidizer = SimHashes.OxyRock, modules = new[] {
+        new() { id = "semina", name = "Semina", log = () => Strings.UI.CGSM_FLEET.SEMINA_LOG,
+            fuel = SimHashes.Petroleum, oxidizer = SimHashes.OxyRock, modules = new[] {
             "KeroseneEngineClusterSmall", "SmallOxidizerTank", "SolidCargoBaySmall", "SpecialCargoBayCluster",
             "HabitatModuleMedium", "NoseconeBasic" } },
-        new() { id = "sanitas", name = "Sanitas", fuel = SimHashes.Petroleum, oxidizer = SimHashes.OxyRock, modules = new[] {
+        new() { id = "sanitas", name = "Sanitas", log = () => Strings.UI.CGSM_FLEET.SANITAS_LOG,
+            fuel = SimHashes.Petroleum, oxidizer = SimHashes.OxyRock, modules = new[] {
             "KeroseneEngineCluster", "LiquidFuelTankCluster", "OxidizerTankCluster", "CargoBayCluster",
             "HabitatModuleMedium", "NoseconeBasic" } },
-        new() { id = "fossor", name = "Fossor", fuel = SimHashes.LiquidHydrogen, oxidizer = SimHashes.LiquidOxygen, modules = new[] {
+        new() { id = "fossor", name = "Fossor", log = () => Strings.UI.CGSM_FLEET.FOSSOR_LOG,
+            fuel = SimHashes.LiquidHydrogen, oxidizer = SimHashes.LiquidOxygen, modules = new[] {
             "HydrogenEngineCluster", "LiquidFuelTankCluster", "OxidizerTankLiquidCluster", "CargoBayCluster",
             "HabitatModuleMedium", "NoseconeHarvest" } },
-        new() { id = "nidus", name = "Nidus", fuel = SimHashes.RefinedLipid, oxidizer = SimHashes.OxyRock, modules = new[] {
+        new() { id = "nidus", name = "Nidus", log = () => Strings.UI.CGSM_FLEET.NIDUS_LOG,
+            fuel = SimHashes.RefinedLipid, oxidizer = SimHashes.OxyRock, modules = new[] {
             "BiodieselEngineCluster", "LiquidFuelTankCluster", "OxidizerTankCluster", "SolidCargoBaySmall",
             "SpecialCargoBayCluster", "SpecialCargoBayCluster", "HabitatModuleMedium", "NoseconeBasic" } },
-        new() { id = "aurea", name = "Aurea", fuel = SimHashes.Vacuum, oxidizer = SimHashes.Vacuum, modules = new[] {
+        new() { id = "aurea", name = "Aurea", log = () => Strings.UI.CGSM_FLEET.AUREA_LOG,
+            fuel = SimHashes.Vacuum, oxidizer = SimHashes.Vacuum, modules = new[] {
             "HEPEngine", "ArtifactCargoBay", "SolarPanelModule", "HabitatModuleMedium", "NoseconeBasic" } },
     };
 
@@ -62,8 +69,8 @@ internal static class DerelictFleet {
         internal static void Postfix(GameObject __result) => __result.AddOrGet<DerelictShip>();
     }
 
-    // The terminal of the scout knows where the others went. The small seed locker would tell a part of
-    // an unrelated story.
+    // Each ship has a terminal with its last log entry. The one of the scout also knows where the others
+    // went. The small seed locker would tell a part of an unrelated story.
     [HarmonyPatch(typeof(LoreBearer), "OnSpawn")]
     internal static class LoreBearer_OnSpawn_Patch {
         internal static void Postfix(LoreBearer __instance) {
@@ -77,12 +84,15 @@ internal static class DerelictFleet {
             }
             if (!isTerminal) {
                 __instance.hideLore = true;
-            } else if (ship.ShipId == ScoutId) {
-                __instance.Internal_SetContent(screen => {
-                    screen.AddPlainText(Strings.UI.CGSM_FLEET.VIGIL_LOG);
-                    SaveGame.Instance.GetComponent<DerelictFleetSpawner>().RevealAll();
-                });
+                return;
             }
+            string id = ship.ShipId;
+            __instance.Internal_SetContent(screen => {
+                screen.AddPlainText(Find(id).log());
+                if (id == ScoutId) {
+                    SaveGame.Instance.GetComponent<DerelictFleetSpawner>().RevealAll();
+                }
+            });
         }
     }
 }

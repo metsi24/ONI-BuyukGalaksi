@@ -70,6 +70,7 @@ Meteorun düştüğü gün Gravis'ten kaçan ve mürettebatı uzayda ölen altı
 | Nidus | yumurta bankası | küçük bir ekosistem; kehribarda 10 cam geyik, 10 altın taçlı bammoth ve 10 kristal ışık böceği yumurtası; yarısı abisalit yarısı elmas dolu depo |
 | Aurea | müdürün yatı | dört Gravitas eseri |
 
+- Her geminin terminalinde mürettebatın son kaydı okunur.
 - Gemiler haritada, bulundukları altıgen açılınca görünür. En yakın gezegene yolu en çok 6 altıgendir ve yakıtları o yoldan 3 altıgen fazlasına yeter.
 - İçine en az bir kopya girene kadar gemiye rota verilemez. İnmek için hedef gezegende boş bir roket platformu gerekir.
 - Kehribardaki yumurtalar blok kazılana kadar ne çatlar ne bozulur. Buz DLC'si kapalıysa geyik ve bammoth yerine metal hatch ve plastik drecko yumurtası çıkar.
