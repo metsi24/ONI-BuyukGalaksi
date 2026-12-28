@@ -48,6 +48,10 @@ public sealed class Options /* : IOptions */ {
     [JsonProperty]
     public bool scalePOIsWithRadius { get; set; }
 
+    [Option("STRINGS.UI.FRONTEND.CGSM.FIELDS_OPT", "STRINGS.UI.FRONTEND.CGSM.FIELDS_OPT_DESC", "STRINGS.UI.FRONTEND.CGSM.SPACE_POIS_CAT")]
+    [JsonProperty]
+    public bool miningFields { get; set; }
+
     [Option("STRINGS.UI.FRONTEND.CGSM.NUM_ARTIFACT_OPT", "STRINGS.UI.FRONTEND.CGSM.NUM_ARTIFACT_OPT_DESC", "STRINGS.UI.FRONTEND.CGSM.SPACE_POIS_CAT")]
     [Limit(0, 9)]
     [JsonProperty]
@@ -170,6 +174,7 @@ public sealed class Options /* : IOptions */ {
         warpPlanetoid = WarpPlanetoidType.Desolands;
         useMiniBaseFEWorlds = false;
         derelictFleet = true;
+        miningFields = true;
 
         numArtifactPOIs = 4;
         carbonAsteroid = true;

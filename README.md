@@ -23,6 +23,7 @@ Bu mod, **Mike Brown**'ın [**Cluster Generation Settings Manager (CGSM)**](http
 | Yıldız haritasında uzaklaşma | oyunun sınırı | harita boyutuna göre artar |
 | Yeni gezegenler | yok | Veterra ve çevresinde dönen iki uydusu (Calis, Gelis), Adamas, Iridia, Gravis |
 | Sahipsiz gemiler | yok | altı tane, Rocketry Expanded kuruluysa |
+| Yeni kazı bölgeleri | yok | oksilit, kireç, fosforit, elmas ve gübre bölgeleri |
 
 Ek gezegenlere, DLC'leri açıksa oyunun küçük Ceres, Prehistorik ve Su asteroitleri de girer. Ayarlar yalnızca yeni kolonilerde etkilidir. Daha çok gezegen, daha yavaş dünya üretimi ve daha çok bellek demektir.
 
@@ -71,11 +72,30 @@ Meteorun düştüğü gün Gravis'ten kaçan ve mürettebatı uzayda ölen altı
 | Aurea | müdürün yatı | dört Gravitas eseri |
 
 - Her geminin terminalinde mürettebatın son kaydı okunur.
+- Fossor, çalışırken vurulduğu için bir kazı bölgesinin üstünde durur.
 - Gemiler haritada, bulundukları altıgen açılınca görünür. En yakın gezegene yolu en çok 6 altıgendir ve yakıtları o yoldan 3 altıgen fazlasına yeter.
 - İçine en az bir kopya girene kadar gemiye rota verilemez. İnmek için hedef gezegende boş bir roket platformu gerekir.
 - Kehribardaki yumurtalar blok kazılana kadar ne çatlar ne bozulur. Buz DLC'si kapalıysa geyik ve bammoth yerine metal hatch ve plastik drecko yumurtası çıkar.
 
 Gemiler oyun içinde henüz denenmedi.
+
+## Yeni kazı bölgeleri
+
+Oyundaki kazı bölgelerinin hiçbirinde bulunmayan beş maddenin bölgeleri. Ayarlardan kapatılabilir.
+
+| Bölge | İçerik (kazılan kütlenin payı) | Bölgedeki toplam | Yeniden dolma |
+|---|---|---|---|
+| Gübre | %45 gübre, %20 toprak, %15 kirli su, %10 balçık, %5 doğal gaz, %5 alg | 15-25 ton | 50-100 döngü |
+| Fosforit | %50 fosforit, %20 toprak, %10 regolit, %10 kirli su, %5 sıvı fosfor, %5 kirli oksijen | 15-25 ton | 50-100 döngü |
+| Oksilit | %50 oksilit, %20 buz, %10 katı karbondioksit, %10 oksijen, %10 sıvı oksijen | 15-25 ton | 50-100 döngü |
+| Kireç | %10 kireç, %40 tortul kaya, %20 fosil, %15 kum, %10 tuzlu su, %5 karbondioksit | 5-10 ton | 50-100 döngü |
+| Elmas | %10 elmas, %40 kömür, %25 rafine karbon, %10 grafit, %10 doğal gaz, %5 ham petrol | 5-10 ton | 100-150 döngü |
+
+- Matkap kazdığı kütlenin %5'i kadar elmas harcar; elmas bölgesi harcananın iki katını verir.
+- Sıvı ve gazları almak için sıvı ve gaz ambarı gerekir; alınmayanlar altıgende kalır.
+- Gübre ve fosforit merkeze yakın (4-8. halka), oksilit ve kireç ortada (7-12), elmas uzakta (11-15) durur. Harita büyüdükçe sayıları artar: 20 halkaya kadar birer, 22-25 halkada gübre, fosforit ve oksilitten ikişer, 30 halkada üçer; kireç ve elmastan bir eksik.
+
+Bölgeler oyun içinde henüz denenmedi.
 
 ## Gereksinimler
 
@@ -99,6 +119,6 @@ Derleme, modu oyunun `mods\Dev\BuyukGalaksi` klasörüne kopyalar.
 
 [MIT](LICENSE). Asıl kodun telif hakkı Mike Brown'a aittir. Kullanılan kütüphane: [PLib](https://github.com/peterhaneve/ONIMods) (Peter Han).
 
-`anim/` klasöründeki gezegen simgeleri Klei Entertainment'ın oyundaki çizimlerinden uyarlanmıştır ve MIT lisansının kapsamında değildir; hakları Klei'ye aittir.
+`anim/` klasöründeki gezegen ve kazı bölgesi simgeleri Klei Entertainment'ın oyundaki çizimlerinden uyarlanmıştır ve MIT lisansının kapsamında değildir; hakları Klei'ye aittir.
 
 Bu proje Klei Entertainment ile bağlantılı değildir.

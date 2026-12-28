@@ -211,7 +211,23 @@ public class Cluster {
         addTearPOIGroup(11, this.radius - 1);
         // artifacts go first so that the many harvestables of a large starmap can't crowd them out
         addArtifactPOIGroup(optsIn);
+        if (optsIn.miningFields) {
+            addMiningFieldGroups();
+        }
         addHarvestPOIGroup(optsIn);
+    }
+
+    // Before the other harvestables: these keep to a few rings each, which would be full otherwise.
+    private void addMiningFieldGroups() {
+        foreach (var field in MiningFields.Fields) {
+            for (int i = 0; i < MiningFields.Count(field, this.radius); i++) {
+                var group = new POIGroup();
+                group.minRadius = field.minRing;
+                group.maxRadius = i == 0 ? Math.Min(field.maxRing, this.radius - 1) : this.radius - 1;
+                group.Add(field.type);
+                this.poiGroups.Add(group);
+            }
+        }
     }
 
     private void addHarvestPOIGroup(Options optsIn) {

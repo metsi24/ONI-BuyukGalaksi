@@ -42,6 +42,12 @@ public enum POIType {
     GravitasSpaceStation7,
     GravitasSpaceStation8,
     RussellsTeapot,
+    // this mod's own; see MiningFields
+    CGSMFertilizerField,
+    CGSMPhosphoriteField,
+    CGSMOxyliteField,
+    CGSMLimeField,
+    CGSMDiamondField,
 };
 
 public enum HarvestablePOIs {
@@ -105,7 +111,9 @@ public static class POI {
     }
 
     public static string ToYamlString(POIType poi) {
-        if (POI.isHarvestable(poi)) {
+        if (MiningFields.IsField(poi)) {
+            return string.Format("HarvestableSpacePOI_{0}", poi.ToString());
+        } else if (POI.isHarvestable(poi)) {
             return POI.ToYamlString((HarvestablePOIs) poi);
         } else if (POI.isArtifact(poi)) {
             return POI.ToYamlString((ArtifactPOIs) poi);

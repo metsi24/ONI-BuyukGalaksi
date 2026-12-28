@@ -15,6 +15,7 @@ internal static class DerelictFleet {
     internal const string DockingPortId = "RTB_SpaceStationDockingDoor_Indestructible";
     internal const string TemplatePrefix = "interiors/CGSM_";
     internal const string ScoutId = "vigil";
+    internal const string MinerId = "fossor";
 
     internal class Ship {
         internal string id;
@@ -39,7 +40,7 @@ internal static class DerelictFleet {
             fuel = SimHashes.Petroleum, oxidizer = SimHashes.OxyRock, modules = new[] {
             "KeroseneEngineCluster", "LiquidFuelTankCluster", "OxidizerTankCluster", "CargoBayCluster",
             "HabitatModuleMedium", "NoseconeBasic" } },
-        new() { id = "fossor", name = "Fossor", log = () => Strings.UI.CGSM_FLEET.FOSSOR_LOG,
+        new() { id = MinerId, name = "Fossor", log = () => Strings.UI.CGSM_FLEET.FOSSOR_LOG,
             fuel = SimHashes.LiquidHydrogen, oxidizer = SimHashes.LiquidOxygen, modules = new[] {
             "HydrogenEngineCluster", "LiquidFuelTankCluster", "OxidizerTankLiquidCluster", "CargoBayCluster",
             "HabitatModuleMedium", "NoseconeHarvest" } },
@@ -149,6 +150,27 @@ internal static class DerelictPlacement {
         }
         return chosen;
     }
+
+    // Moves one of the chosen spots to a random one of `places` that is not too close to the others.
+    // Leaves it where it is if there is none.
+    internal static bool MoveTo(List<AxialI> chosen, int index, List<AxialI> places, System.Random random) {
+        if (index < 0 || index >= chosen.Count) {
+            return false;
+        }
+        for (int spacing = Spacing; spacing > 0; spacing--) {
+            foreach (var hex in places.OrderBy(_ => random.Next())) {
+                bool free = true;
+                for (int i = 0; i < chosen.Count; i++) {
+                    free &= i == index || AxialUtil.GetDistance(hex, chosen[i]) >= spacing;
+                }
+                if (free) {
+                    chosen[index] = hex;
+                    return true;
+                }
+            }
+        }
+        return false;
+    }
 }
 
 // Knows where the ships are. A ship is only built once its hex is revealed, so nothing of it shows up
@@ -238,8 +260,22 @@ public class DerelictFleetSpawner : KMonoBehaviour, ISim1000ms {
         if (hidden.Count >= DerelictFleet.Ships.Length) {
             candidates = hidden;
         }
+        var random = new System.Random();
         var spots = DerelictPlacement.Choose(DerelictFleet.Ships.Length, candidates,
-            ClusterManager.Instance.GetStartWorld().GetMyWorldLocation(), new System.Random());
+            ClusterManager.Instance.GetStartWorld().GetMyWorldLocation(), random);
+        // The mining ship was hit while it worked, so it is still on top of a mining site.
+        var mines = new List<AxialI>();
+        foreach (var length in lengths) {
+            var contents = grid.cellContents[length.Key];
+            if (length.Value >= DerelictPlacement.MinHexes && length.Value <= DerelictPlacement.MaxHexes
+                && contents.Count == 1 && contents[0] is HarvestablePOIClusterGridEntity
+                && (moonCenter == null || AxialUtil.GetDistance(length.Key, moonCenter.Value) > OrbitMath.Radius + 1)) {
+                mines.Add(length.Key);
+            }
+        }
+        var hiddenMines = mines.Where(hex => !grid.IsCellVisible(hex)).ToList();
+        DerelictPlacement.MoveTo(spots, Array.FindIndex(DerelictFleet.Ships, ship => ship.id == DerelictFleet.MinerId),
+            hiddenMines.Count > 0 ? hiddenMines : mines, random);
         for (int i = 0; i < spots.Count; i++) {
             waiting.Add(DerelictFleet.Ships[i].id);
             waitingR.Add(spots[i].r);

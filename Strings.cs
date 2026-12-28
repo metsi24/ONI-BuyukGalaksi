@@ -15,6 +15,31 @@ public static class Strings {
             public static LocString VIGIL_LOG = "<b>Observation ship Vigil, last entry</b>\n\nWe saw it coming eleven days ahead. We sent the numbers down to Gravis four times. The fourth time they asked us to stop.\n\nAfter the impact we counted the ships that got away. Five. I kept the telescope on them for as long as there was power, and wrote down where each of them went quiet:\n\n<b>Semina</b> had the seeds. <b>Sanitas</b> had the sick. <b>Fossor</b> was late, and still full of diamonds. <b>Nidus</b> had the eggs. <b>Aurea</b> had the director.\n\nNone of them answered. If you can read this, go and look. Someone should.\n\n<i>The positions of the other ships have been added to the starmap.</i>";
         }
 
+        public static class SPACEDESTINATIONS {
+            public static class HARVESTABLE_POI {
+                public static class CGSMFERTILIZERFIELD {
+                    public static LocString NAME = "Fertilizer Asteroid Field";
+                    public static LocString DESC = "An asteroid field containing " + global::STRINGS.UI.FormatAsLink("Fertilizer", "FERTILIZER") + ", " + global::STRINGS.UI.FormatAsLink("Dirt", "DIRT") + ", " + global::STRINGS.UI.FormatAsLink("Polluted Water", "DIRTYWATER") + " and " + global::STRINGS.UI.FormatAsLink("Natural Gas", "METHANE") + ".\n\n" + global::STRINGS.UI.FormatAsLink("Space mining", "EXOBASESDLC1") + " requires a rocket equipped with a " + global::STRINGS.UI.FormatAsLink("Drillcone", "NOSECONEHARVEST") + " and a cargo module.";
+                }
+                public static class CGSMPHOSPHORITEFIELD {
+                    public static LocString NAME = "Phosphorite Asteroid Field";
+                    public static LocString DESC = "An asteroid field containing " + global::STRINGS.UI.FormatAsLink("Phosphorite", "PHOSPHORITE") + ", " + global::STRINGS.UI.FormatAsLink("Dirt", "DIRT") + ", " + global::STRINGS.UI.FormatAsLink("Polluted Water", "DIRTYWATER") + " and " + global::STRINGS.UI.FormatAsLink("Liquid Phosphorus", "LIQUIDPHOSPHORUS") + ".\n\n" + global::STRINGS.UI.FormatAsLink("Space mining", "EXOBASESDLC1") + " requires a rocket equipped with a " + global::STRINGS.UI.FormatAsLink("Drillcone", "NOSECONEHARVEST") + " and a cargo module.";
+                }
+                public static class CGSMOXYLITEFIELD {
+                    public static LocString NAME = "Oxylite Asteroid Field";
+                    public static LocString DESC = "An asteroid field containing " + global::STRINGS.UI.FormatAsLink("Oxylite", "OXYROCK") + ", " + global::STRINGS.UI.FormatAsLink("Ice", "ICE") + ", " + global::STRINGS.UI.FormatAsLink("Oxygen", "OXYGEN") + " and " + global::STRINGS.UI.FormatAsLink("Liquid Oxygen", "LIQUIDOXYGEN") + ".\n\n" + global::STRINGS.UI.FormatAsLink("Space mining", "EXOBASESDLC1") + " requires a rocket equipped with a " + global::STRINGS.UI.FormatAsLink("Drillcone", "NOSECONEHARVEST") + " and a cargo module.";
+                }
+                public static class CGSMLIMEFIELD {
+                    public static LocString NAME = "Chalky Asteroid Field";
+                    public static LocString DESC = "An asteroid field containing a little " + global::STRINGS.UI.FormatAsLink("Lime", "LIME") + ", " + global::STRINGS.UI.FormatAsLink("Fossil", "FOSSIL") + ", " + global::STRINGS.UI.FormatAsLink("Sedimentary Rock", "SEDIMENTARYROCK") + " and " + global::STRINGS.UI.FormatAsLink("Salt Water", "SALTWATER") + ".\n\n" + global::STRINGS.UI.FormatAsLink("Space mining", "EXOBASESDLC1") + " requires a rocket equipped with a " + global::STRINGS.UI.FormatAsLink("Drillcone", "NOSECONEHARVEST") + " and a cargo module.";
+                }
+                public static class CGSMDIAMONDFIELD {
+                    public static LocString NAME = "Diamond-Bearing Asteroid Field";
+                    public static LocString DESC = "An asteroid field containing a little " + global::STRINGS.UI.FormatAsLink("Diamond", "DIAMOND") + ", " + global::STRINGS.UI.FormatAsLink("Coal", "CARBON") + ", " + global::STRINGS.UI.FormatAsLink("Refined Carbon", "REFINEDCARBON") + " and " + global::STRINGS.UI.FormatAsLink("Natural Gas", "METHANE") + ".\n\n" + global::STRINGS.UI.FormatAsLink("Space mining", "EXOBASESDLC1") + " requires a rocket equipped with a " + global::STRINGS.UI.FormatAsLink("Drillcone", "NOSECONEHARVEST") + " and a cargo module.";
+                }
+            }
+        }
+
         public static class FRONTEND {
             public static class CGSM {
                 public static LocString STARMAP_OPT = "Starmap radius";
@@ -40,6 +65,8 @@ public static class Strings {
 
                 public static LocString ADDITIONAL_PLANET_CAT = "Additional Planetoids";
                 public static LocString SPACE_POIS_CAT = "Space POIs";
+                public static LocString FIELDS_OPT = "New asteroid fields";
+                public static LocString FIELDS_OPT_DESC = "Adds harvestable space POIs with oxylite, lime, phosphorite, diamond and fertilizer, which none of the others have. Larger starmaps get more of them.";
 
                 public static LocString NUM_ARTIFACT_OPT = "Number of Artifact Only POIs";
                 public static LocString NUM_ARTIFACT_OPT_DESC = "(Russell's Teapot, Gravitas Space Station, etc.)";
